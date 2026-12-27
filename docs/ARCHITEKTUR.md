@@ -6,8 +6,11 @@ noch.
 ## Entscheidungen des Besitzers (28.12.2026)
 
 - **Musik:** Pro Runde ist ein Spieler DJ. Er öffnet den Song in seiner eigenen
-  Streaming-App und sieht dabei den Titel, deshalb rät er in dieser Runde nicht mit.
-  Der DJ wechselt jede Runde.
+  Streaming-App und sieht dabei Titel und Jahr, deshalb rät er in dieser Runde nicht mit.
+- **Zwei Musik-Modi:** Der Host wählt vor dem Spiel.
+  - „DJ wechselt“: jede Runde ein anderer Spieler, die Musik kommt aus seinem Handy.
+  - „Festes Musik-Handy“: ein Handy bleibt an der Box und öffnet jeden Song. Wer es
+    bedient, rät im ganzen Spiel nicht mit und steht nicht in der Wertung.
 - **Spielende:** Feste Rundenzahl, die der Host vor dem Start festlegt.
 - **Gleiches Jahr:** Hat ein Song dasselbe Jahr wie eine liegende Karte, zählen beide
   Seiten der Karte als richtig.
@@ -39,14 +42,15 @@ Tabellen nur lesen, nie direkt beschreiben.
 | `start_round` | nur DJ: Runde freigeben, Ratezeit beginnt |
 | `submit_answer` | Position abgeben, genau eine Antwort pro Runde, nicht für den DJ |
 | `close_round` | auswerten, sobald alle außer dem DJ geantwortet haben oder die Zeit um ist |
-| `next_round` | nächsten DJ bestimmen und nächsten Song ziehen, nach der letzten Runde das Spiel beenden |
+| `next_round` | DJ nach Musik-Modus bestimmen und nächsten Song ziehen, nach der letzten Runde das Spiel beenden |
 | `claim_host` | Host übernehmen, wenn der bisherige weg ist |
 | `heartbeat` | „ich bin noch da“ |
 | `server_time` | Serverzeit, damit die Ratezeit auf allen Handys gleich läuft |
 
 ## Tabellen
 
-- `rooms`: Code, Host, Status, Einstellungen (darunter Rundenzahl), aktuelle Runde
+- `rooms`: Code, Host, Status, Einstellungen (darunter Rundenzahl und Musik-Modus),
+  aktuelle Runde
 - `players`: Raum, Nutzer, Name, Farbe, Punkte, zuletzt gesehen
 - `rounds`: Raum, Nummer, DJ, Status, Startzeit, Ende
 - `answers`: Runde, Spieler, Position, Ergebnis; eindeutig pro Runde und Spieler
@@ -84,6 +88,7 @@ ein zweiter Aufruf ändert nichts.
 | Verspäteter Spieler | Kommt ab der nächsten Runde dazu, mit eigener Startkarte |
 | Host weg | Nach Ausbleiben des Lebenszeichens übernimmt der am längsten anwesende Spieler |
 | DJ ist in der Streaming-App | Sein Lebenszeichen fehlt so lange. Während seiner Runde gilt er nicht als weg, auch nicht als Host |
+| Musik läuft nach der Runde weiter | Unsere App kann die Streaming-App nicht stoppen. Der DJ bekommt bei der Auflösung den Hinweis, die Musik zu pausieren |
 | DJ kommt nicht zurück | Der Host kann die Runde abbrechen, der nächste Spieler wird DJ |
 | Manipulation | Keine Schreibrechte, Auswertung nur auf dem Server |
 
@@ -116,8 +121,15 @@ Recherchestand 27.12.2026:
 - Apple Music im Browser (MusicKit): braucht ein kostenpflichtiges Entwicklerkonto, ob
   Quizspiele erlaubt sind, ist ungeklärt. Nicht gewählt.
 
-Noch auf einem echten iPhone zu testen: Öffnet der Link direkt die Streaming-App, und
-startet der Song von selbst oder erst nach einem Tippen?
+Test auf dem iPhone des Besitzers (28.12.2026, Safari, Spotify Premium): Die Spotify-App
+öffnet sich mit dem richtigen Song, er startet von selbst. Sie zeigt Titel und Jahr.
+
+Noch nicht getestet:
+
+- Läuft die Musik weiter, wenn der DJ ins Spiel zurückwechselt?
+- Spotify ohne Premium
+- Apple Music
+- Start vom Home-Bildschirm statt aus Safari
 
 ## Kostenlose Tarife
 
@@ -150,6 +162,7 @@ docs/           Architektur und Fahrplan
 - Name und visuelle Identität
 - Streaming-Dienste, für die es Links gibt (Spotify, Apple Music oder beide)
 - Rundenzahl: Vorschlag ist, nur Zahlen anzubieten, bei denen jeder gleich oft DJ ist
+  (nur im Modus „DJ wechselt“)
 - Gleichstand nach der letzten Runde: Vorschlag ist eine Stichrunde
 - Songliste (vor Phase 5): Vorschlag ist, dass immer das Jahr der Erstveröffentlichung
   zählt, nicht das von Remaster oder Best-of

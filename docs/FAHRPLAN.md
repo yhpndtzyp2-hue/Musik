@@ -14,9 +14,9 @@
 ## Phase 2: Grundgerüst
 
 - [x] React-Projekt angelegt
-- [ ] Vercel verbunden, Zwischenstände per Link auf dem iPhone sichtbar
-- [ ] Testseite auf dem iPhone ausprobiert: Song-Link öffnet die Streaming-App (Seite ist
-  gebaut, Test steht aus)
+- [x] Vercel verbunden, Seite unter https://musik-red.vercel.app auf dem iPhone sichtbar
+- [ ] Testseite auf dem iPhone ausprobiert: Song-Link öffnet die Streaming-App (mit
+  Spotify Premium erfolgreich, Rückkehr ins Spiel und weitere Fälle offen)
 - [ ] Name, Farben, Schrift, Kartenoptik
 - [ ] Startseite und Navigation
 - [ ] Für iPhones optimiert
@@ -38,7 +38,7 @@
 
 - [ ] Songliste mit Jahr der Erstveröffentlichung
 - [ ] Songauswahl
-- [ ] DJ wechselt jede Runde
+- [ ] Musik-Modi: DJ wechselt jede Runde oder festes Musik-Handy
 - [ ] Zeitleiste mit Ziehen und Antippen
 - [ ] Punkte, Rundenauswertung, Gewinner, neue Runde
 
