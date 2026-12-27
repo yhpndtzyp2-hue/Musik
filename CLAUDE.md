@@ -36,6 +36,6 @@ Vor jeder Änderung lesen: `docs/ARCHITEKTUR.md` und `docs/FAHRPLAN.md`.
 
 ## Umgebung
 
-Ohne Freigabe für Paket-Downloads schlägt `npm install` fehl. Die Einstellung liegt
-in der Claude-App unter Einstellungen > Funktionen (Capabilities) und gilt sicher
-erst in einem neuen Chat.
+Paket-Downloads sind seit 27.12.2026 freigegeben, `npm install` funktioniert. Falls
+es wieder fehlschlägt: Einstellung in der Claude-App unter Einstellungen > Capabilities
+prüfen.

@@ -7,7 +7,7 @@
 - [x] Schreibzugriff für Claude eingerichtet
 - [x] Architektur entworfen
 - [ ] Architektur vom Besitzer freigegeben, dann nach `main` übernehmen
-- [ ] Paket-Downloads in den Claude-Einstellungen freigegeben
+- [x] Paket-Downloads in den Claude-Einstellungen freigegeben
 
 ## Phase 2: Grundgerüst
 
