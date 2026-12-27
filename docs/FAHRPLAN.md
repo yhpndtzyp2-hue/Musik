@@ -6,11 +6,14 @@
 - [x] Repository angelegt
 - [x] Schreibzugriff für Claude eingerichtet
 - [x] Architektur entworfen
+- [x] Musikquelle, Spielende und Regel für gleiche Jahre entschieden
+- [x] Grenzen der kostenlosen Tarife geprüft
 - [ ] Architektur vom Besitzer freigegeben, dann nach `main` übernehmen
 - [x] Paket-Downloads in den Claude-Einstellungen freigegeben
 
 ## Phase 2: Grundgerüst
 
+- [ ] Testseite: Song-Link öffnet die Streaming-App auf dem iPhone
 - [ ] React-Projekt
 - [ ] Name, Farben, Schrift, Kartenoptik
 - [ ] Startseite und Navigation
@@ -31,15 +34,17 @@
 
 ## Phase 5: Spielmechanik
 
+- [ ] Songliste mit Jahr der Erstveröffentlichung
 - [ ] Songauswahl
+- [ ] DJ wechselt jede Runde
 - [ ] Zeitleiste mit Ziehen und Antippen
 - [ ] Punkte, Rundenauswertung, Gewinner, neue Runde
 
 ## Phase 6: Musik
 
-- [ ] Audioquelle entschieden
-- [ ] Wiedergabe
-- [ ] Gleichzeitiger Start getestet
+- [x] Audioquelle entschieden: DJ öffnet den Song in seiner Streaming-App
+- [ ] Links je Streaming-Dienst
+- [ ] Wechsel zwischen Spiel und Streaming-App auf echten iPhones getestet
 
 ## Phase 7: Fertigstellung
 
