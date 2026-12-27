@@ -14,6 +14,7 @@ noch.
 - **Spielende:** Feste Rundenzahl, die der Host vor dem Start festlegt.
 - **Gleiches Jahr:** Hat ein Song dasselbe Jahr wie eine liegende Karte, zählen beide
   Seiten der Karte als richtig.
+- **Aussehen:** Richtung „Plattenkiste“, siehe Abschnitt Gestaltung.
 - **Name:** Wird später entschieden, bis dahin Arbeitstitel „Musik“.
 
 ## Bausteine
@@ -141,6 +142,19 @@ Geprüft am 28.12.2026, für das Spiel ausreichend:
   Wert ist einstellbar und wichtig, wenn viele Gäste im selben WLAN sind.
 - Vercel: 100 GB Datenverkehr im Monat, nur private oder nicht kommerzielle Nutzung.
 
+## Gestaltung
+
+Richtung „Plattenkiste“: Die Zeitleiste ist eine Kiste voller Plattenhüllen, oben alt,
+unten neu.
+
+- **Farben:** Kistenblau als Grund, Gelb für den wichtigsten Knopf. Jedes Jahrzehnt hat
+  eine eigene Hüllenfarbe (`src/game/timeline.ts`), jede Kombination ist gut lesbar.
+- **Unbekannter Song:** neutrale Hülle aus Packpapier, damit die Farbe nichts verrät.
+- **Schrift:** Archivo, für Jahreszahlen und Titel breit und fett. Sie liegt im Projekt,
+  es wird nichts von Google geladen.
+- **Bedienung:** Pfeile oder Tippen auf eine Stelle in der Kiste. Ziehen folgt in Phase 5.
+- Farben und Abstände stehen zentral in `src/index.css`.
+
 ## Geplante Ordner
 
 ```
@@ -159,7 +173,7 @@ docs/           Architektur und Fahrplan
 
 ## Noch offen
 
-- Name und visuelle Identität
+- Name (bis dahin Arbeitstitel „Musik“)
 - Streaming-Dienste, für die es Links gibt (Spotify, Apple Music oder beide)
 - Rundenzahl: Vorschlag ist, nur Zahlen anzubieten, bei denen jeder gleich oft DJ ist
   (nur im Modus „DJ wechselt“)

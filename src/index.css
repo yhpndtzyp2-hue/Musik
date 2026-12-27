@@ -1,7 +1,48 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
 
-html {
-  background: #111318;
-  color: #f4f5f7;
-  color-scheme: dark;
+@theme {
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', sans-serif;
+
+  --color-kiste: #2442c9;
+  --color-kiste-dunkel: #1a2f9a;
+  --color-kiste-hell: #dde3ff;
+  --color-gelb: #ffb81f;
+  --color-gelb-tinte: #1b1400;
+  --color-papier: #c99a63;
+  --color-papier-tinte: #2b1a08;
+  --color-vinyl: #17151a;
+  --color-fehler: #ffd0de;
+
+  --radius-huelle: 3px;
+  --radius-knopf: 6px;
+  --shadow-huelle: 0 -5px 0 rgb(10 18 70 / 0.28);
+}
+
+@layer base {
+  html {
+    background: var(--color-kiste);
+    color: #fff;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overscroll-behavior-y: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Breite, schwere Ziffern für Jahreszahlen und den Titel */
+@utility schrift-breit {
+  font-stretch: 112%;
+  font-weight: 900;
 }

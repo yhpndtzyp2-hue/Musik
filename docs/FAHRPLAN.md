@@ -16,9 +16,10 @@
 - [x] React-Projekt angelegt
 - [x] Vercel verbunden, Seite unter https://musik-red.vercel.app auf dem iPhone sichtbar
 - [x] Song-Link auf dem iPhone getestet: funktioniert in Safari mit Spotify Premium
-- [ ] Name, Farben, Schrift, Kartenoptik
-- [ ] Startseite und Navigation
-- [ ] Für iPhones optimiert
+- [x] Farben, Schrift, Kartenoptik: Richtung „Plattenkiste“
+- [x] Startseite, Navigation, Anleitung mit Übung
+- [ ] Aussehen und Bedienung auf dem iPhone des Besitzers geprüft
+- [ ] Name
 
 ## Phase 3: Backend
 

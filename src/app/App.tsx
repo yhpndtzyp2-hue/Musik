@@ -1,0 +1,29 @@
+import { useEffect } from 'react'
+import { CreateGame } from '../screens/CreateGame'
+import { Home } from '../screens/Home'
+import { HowTo } from '../screens/HowTo'
+import { JoinGame } from '../screens/JoinGame'
+import { LinkTest } from '../screens/LinkTest'
+import { NotFound } from '../screens/NotFound'
+import { paths, usePath } from './router'
+
+const appName = 'Musik'
+
+const screens: Record<string, { title: string; view: () => React.JSX.Element }> = {
+  [paths.home]: { title: appName, view: Home },
+  [paths.create]: { title: 'Spiel erstellen', view: CreateGame },
+  [paths.join]: { title: 'Spiel beitreten', view: JoinGame },
+  [paths.howTo]: { title: 'So geht’s', view: HowTo },
+  [paths.linkTest]: { title: 'Link-Test', view: LinkTest },
+}
+
+export function App() {
+  const path = usePath()
+  const { title, view: View } = screens[path] ?? { title: 'Seite nicht gefunden', view: NotFound }
+
+  useEffect(() => {
+    document.title = title === appName ? appName : `${title} – ${appName}`
+  }, [title])
+
+  return <View />
+}
