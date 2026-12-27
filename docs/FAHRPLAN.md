@@ -18,7 +18,8 @@
 - [x] Song-Link auf dem iPhone getestet: funktioniert in Safari mit Spotify Premium
 - [x] Farben, Schrift, Kartenoptik: Richtung „Plattenkiste“
 - [x] Startseite, Navigation, Anleitung mit Übung
-- [ ] Aussehen und Bedienung auf dem iPhone des Besitzers geprüft
+- [x] Startseite auf dem iPhone des Besitzers geprüft, auch vom Home-Bildschirm
+- [ ] Übung und Formulare auf dem iPhone des Besitzers geprüft
 - [ ] Name
 
 ## Phase 3: Backend

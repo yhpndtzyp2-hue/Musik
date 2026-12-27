@@ -12,7 +12,7 @@ export function Home() {
   return (
     <div className="mx-auto flex h-dvh min-h-[560px] max-w-md flex-col overflow-hidden">
       <header className="relative z-10 px-[22px] pt-[calc(env(safe-area-inset-top)+2.5rem)]">
-        <h1 className="schrift-breit text-[76px] leading-[72px] tracking-[-0.04em]">Musik</h1>
+        <h1 className="schrift-breit -ml-1 text-[76px] leading-[72px] tracking-[-0.04em]">Musik</h1>
         <p className="mt-3 max-w-64 text-lg leading-6 font-medium text-kiste-hell">
           Hört einen Song und sortiert ihn ins richtige Jahr.
         </p>
