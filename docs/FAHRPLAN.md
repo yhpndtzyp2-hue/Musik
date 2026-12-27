@@ -15,8 +15,7 @@
 
 - [x] React-Projekt angelegt
 - [x] Vercel verbunden, Seite unter https://musik-red.vercel.app auf dem iPhone sichtbar
-- [ ] Testseite auf dem iPhone ausprobiert: Song-Link öffnet die Streaming-App (mit
-  Spotify Premium erfolgreich, Rückkehr ins Spiel und weitere Fälle offen)
+- [x] Song-Link auf dem iPhone getestet: funktioniert in Safari mit Spotify Premium
 - [ ] Name, Farben, Schrift, Kartenoptik
 - [ ] Startseite und Navigation
 - [ ] Für iPhones optimiert
@@ -46,6 +45,7 @@
 
 - [x] Audioquelle entschieden: DJ öffnet den Song in seiner Streaming-App
 - [ ] Links je Streaming-Dienst
+- [ ] Spotify ohne Premium, Apple Music und Start vom Home-Bildschirm getestet
 - [ ] Wechsel zwischen Spiel und Streaming-App auf echten iPhones getestet
 
 ## Phase 7: Fertigstellung

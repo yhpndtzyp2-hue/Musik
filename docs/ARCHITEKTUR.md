@@ -123,10 +123,10 @@ Recherchestand 27.12.2026:
 
 Test auf dem iPhone des Besitzers (28.12.2026, Safari, Spotify Premium): Die Spotify-App
 öffnet sich mit dem richtigen Song, er startet von selbst. Sie zeigt Titel und Jahr.
+Die Musik läuft weiter, wenn man zu Safari zurückwechselt.
 
 Noch nicht getestet:
 
-- Läuft die Musik weiter, wenn der DJ ins Spiel zurückwechselt?
 - Spotify ohne Premium
 - Apple Music
 - Start vom Home-Bildschirm statt aus Safari
