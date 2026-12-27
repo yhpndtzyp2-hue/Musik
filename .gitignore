@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+supabase/.temp/
+
+# Zugangsdaten nie einchecken
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
