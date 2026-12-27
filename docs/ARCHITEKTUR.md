@@ -1,7 +1,7 @@
 # Architektur
 
-Stand: 28.12.2026, Entwurf aus Phase 1. Punkte unter „Noch offen“ entscheidet der
-Besitzer.
+Stand: 28.12.2026, vom Besitzer freigegeben. Punkte unter „Noch offen“ entscheidet er
+noch.
 
 ## Entscheidungen des Besitzers (28.12.2026)
 
@@ -22,7 +22,7 @@ Besitzer.
 | Datenbank und Spielregeln | Supabase (PostgreSQL) |
 | Live-Aktualisierung | Supabase Realtime |
 | Anmeldung | Anonyme Supabase-Anmeldung, nur ein Spielername |
-| Hosting | Vercel, automatisch aus `main` |
+| Hosting | Vercel, live aus `main`, Zwischenstände aus den anderen Zweigen |
 
 ## Grundprinzip: Der Server entscheidet
 

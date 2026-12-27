@@ -8,13 +8,14 @@
 - [x] Architektur entworfen
 - [x] Musikquelle, Spielende und Regel für gleiche Jahre entschieden
 - [x] Grenzen der kostenlosen Tarife geprüft
-- [ ] Architektur vom Besitzer freigegeben, dann nach `main` übernehmen
+- [x] Architektur vom Besitzer freigegeben (28.12.2026) und nach `main` übernommen
 - [x] Paket-Downloads in den Claude-Einstellungen freigegeben
 
 ## Phase 2: Grundgerüst
 
-- [ ] Testseite: Song-Link öffnet die Streaming-App auf dem iPhone
 - [ ] React-Projekt
+- [ ] Vercel verbunden, Zwischenstände per Link auf dem iPhone sichtbar
+- [ ] Testseite: Song-Link öffnet die Streaming-App auf dem iPhone
 - [ ] Name, Farben, Schrift, Kartenoptik
 - [ ] Startseite und Navigation
 - [ ] Für iPhones optimiert
@@ -50,7 +51,7 @@
 
 - [ ] Alle Funktionen auf echten iPhones getestet
 - [ ] Installierbar als App
-- [ ] Hosting auf Vercel
+- [ ] Fertige Fassung aus `main` auf Vercel veröffentlicht
 
 ## Später
 
