@@ -13,9 +13,10 @@
 
 ## Phase 2: Grundgerüst
 
-- [ ] React-Projekt
+- [x] React-Projekt angelegt
 - [ ] Vercel verbunden, Zwischenstände per Link auf dem iPhone sichtbar
-- [ ] Testseite: Song-Link öffnet die Streaming-App auf dem iPhone
+- [ ] Testseite auf dem iPhone ausprobiert: Song-Link öffnet die Streaming-App (Seite ist
+  gebaut, Test steht aus)
 - [ ] Name, Farben, Schrift, Kartenoptik
 - [ ] Startseite und Navigation
 - [ ] Für iPhones optimiert
