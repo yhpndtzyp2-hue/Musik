@@ -39,7 +39,7 @@
 
 ## Phase 5: Spielmechanik
 
-- [x] Songliste mit Jahr der Erstveröffentlichung: 223 Songs in der Datenbank
+- [x] Songliste mit Jahr der Erstveröffentlichung: 500 Songs in der Datenbank
 - [x] Songauswahl: jeder Song höchstens einmal pro Raum
 - [x] Musik-Modi: DJ wechselt jede Runde oder festes Musik-Handy
 - [x] Zeitleiste mit Ziehen und Antippen

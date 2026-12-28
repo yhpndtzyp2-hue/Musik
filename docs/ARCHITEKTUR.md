@@ -10,6 +10,7 @@ noch.
   in dieser Runde nicht mit.
 - **Songliste:** Überwiegend internationale Hits quer durch die Stile, auch Hip-Hop, dazu
   einige bekannte deutsche Songs. Jahre 1900 bis heute, mehrere Songs pro Jahr erlaubt.
+  400 bis 500 Songs, und zwar nur Hits, die man wirklich kennt.
 - **Zwei Musik-Modi:** Der Host wählt vor dem Spiel.
   - „DJ wechselt“: jede Runde ein anderer Spieler, die Musik kommt aus seinem Handy.
   - „Festes Musik-Handy“: ein Handy bleibt an der Box und spielt jeden Song. Wer es
@@ -208,14 +209,17 @@ Nicht gewählt (Recherche 27.12.2026):
 
 ## Songliste
 
-Stand 28.12.2026: 223 Songs von 1908 bis 2026, davon 20 deutsche und 38 Hip-Hop. Die
-Liste steht nur in der Datenbank (`private.songs`, `private.song_sources`).
+Stand 28.12.2026: 500 Songs von 1908 bis 2026, davon 37 deutsche und 54 Hip-Hop, 18 aus
+der Zeit vor 1960. Die Liste steht nur in der Datenbank (`private.songs`,
+`private.song_sources`).
 
 - Es zählt das Jahr der ersten Veröffentlichung dieser Fassung, nicht das von Remaster
   oder Best-of. Kam ein Song zuerst auf einem Album heraus, zählt das Jahr des Albums.
 - Bei jedem Video ist geprüft, dass es existiert und Titel und Interpret stimmen. Ob es
   sich in der App abspielen lässt, zeigt erst das echte Handy.
-- Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video.
+- Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
+  Kanal des Künstlers oder seiner Plattenfirma.
+- Beginnt ein Video mit einer langen Filmszene, steht die Startzeit im Link (`&t=40s`).
 
 ## Kostenlose Tarife
 
