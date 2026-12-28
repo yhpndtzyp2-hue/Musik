@@ -20,7 +20,7 @@
 - [x] Startseite, Navigation, Anleitung mit Übung
 - [x] Startseite auf dem iPhone des Besitzers geprüft, auch vom Home-Bildschirm
 - [x] Übung auf dem iPhone des Besitzers geprüft
-- [ ] Name
+- [x] Name: GROOVIQ
 
 ## Phase 3: Backend
 
@@ -44,7 +44,11 @@
 - [x] Musik-Modi: DJ wechselt jede Runde oder festes Musik-Handy
 - [x] Zeitleiste mit Ziehen und Antippen
 - [x] Punkte, Rundenauswertung, Gewinner, neue Runde (mit simulierten Handys getestet)
+- [x] Zweites Spielende: Wer zuerst zehn Karten hat, gewinnt
+- [x] Spieltisch fürs Tablet mit eigenem Musik-Handy (mit simulierten Geräten getestet)
+- [ ] Spieltisch: Datenbank erweitert und auf der Live-Seite freigegeben
 - [ ] Ganzes Spiel mit echten Handys gespielt
+- [ ] Spieltisch mit echtem Tablet gespielt
 - [ ] Gleichstand und Rundenzahl entschieden
 
 ## Phase 6: Musik
@@ -53,6 +57,7 @@
 - [x] Player, Zustimmung vor dem ersten Video, „Anderen Song nehmen“
 - [x] Bei jedem Video geprüft, dass es zum Song gehört
 - [ ] Abspielen auf dem iPhone des Besitzers getestet
+- [ ] Am Musik-Handy starten die nächsten Songs auf dem iPhone von selbst
 - [ ] Gesperrte Videos ersetzt
 
 ## Phase 7: Fertigstellung

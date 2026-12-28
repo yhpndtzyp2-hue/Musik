@@ -61,8 +61,11 @@ export function HowTo() {
         <li>Der DJ spielt einen Song ab. Den Titel sieht nur er.</li>
         <li>Alle anderen stecken den Song in ihre Kiste: oben alt, unten neu.</li>
         <li>Stimmt die Stelle, behältst du die Platte. Sonst ist sie weg.</li>
-        <li>Nach der letzten Runde gewinnt, wer die meisten Platten hat.</li>
+        <li>Je nach Einstellung gewinnt, wer nach der letzten Runde die meisten Platten hat oder wer zuerst zehn hat.</li>
       </ol>
+      <p className="mt-4 text-[17px] leading-6">
+        Am <b>Spieltisch</b> liegt ein Tablet in der Mitte und ein Handy spielt die Musik. Dort sortiert immer nur ein, wer dran ist: links alt, rechts neu.
+      </p>
 
       <section ref={result} className="mt-8 scroll-mt-5">
         <h2 className="text-xl font-extrabold">{checked ? (correct ? 'Passt genau rein' : 'Knapp daneben') : 'Probier es aus'}</h2>

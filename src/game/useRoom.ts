@@ -45,7 +45,7 @@ export function useRoom(roomId: string): RoomConnection {
       setState((old) => (old && old.room.id === next.room.id && old.room.version > next.room.version ? old : next))
       setOffline(false)
       const host = next.players.find((player) => player.id === next.room.host_id)
-      if (host && !host.online && (await api.claimHost(roomId))) return await refresh()
+      if (next.room.kind === 'handys' && host && !host.online && (await api.claimHost(roomId))) return await refresh()
       return true
     } catch (reason) {
       const error = toGameError(reason)

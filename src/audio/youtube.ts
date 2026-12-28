@@ -1,6 +1,7 @@
 /** Der kleine Teil der YouTube-Player-Schnittstelle, den die App benutzt. */
 export interface YouTubePlayer {
   playVideo: () => void
+  loadVideoById: (video: { videoId: string; startSeconds: number }) => void
   getCurrentTime: () => number
   getVideoData: () => { title?: string; author?: string }
   destroy: () => void
@@ -15,6 +16,8 @@ interface PlayerOptions {
   events: {
     onReady?: (event: { target: YouTubePlayer }) => void
     onStateChange?: (event: { data: number; target: YouTubePlayer }) => void
+    /** Der Browser verlangt erst ein Tippen, bevor etwas spielt. */
+    onAutoplayBlocked?: () => void
     onError?: (event: { data: number }) => void
   }
 }

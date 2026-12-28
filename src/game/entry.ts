@@ -12,6 +12,11 @@ export function normalizeCode(input: string): string {
     .join('')
 }
 
+/** QR-Codes führen auf Links mit ?code=ABCD, dann ist der Code schon ausgefüllt. */
+export function codeFromLink(): string {
+  return normalizeCode(new URLSearchParams(window.location.search).get('code') ?? '')
+}
+
 export function isCompleteCode(code: string): boolean {
   return code.length === CODE_LENGTH && normalizeCode(code) === code
 }

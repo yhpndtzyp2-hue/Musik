@@ -5,11 +5,13 @@ import { LeaveButton, QuietButton } from '../components/LeaveButton'
 import { Notice } from '../components/Notice'
 import { Screen } from '../components/Screen'
 import { Standings } from '../components/Standings'
+import { YouTubeConsent } from '../components/YouTubeConsent'
 import { YouTubeVideo } from '../components/YouTubeVideo'
 import { api, type SongLinks } from '../game/api'
+import { roundLabel } from '../game/settings'
 import type { RoundInfo } from '../game/types'
 import { useAction } from '../game/useAction'
-import { giveYouTubeConsent, hasYouTubeConsent } from '../lib/youtubeConsent'
+import { hasYouTubeConsent } from '../lib/youtubeConsent'
 import { Countdown, NextRoundButton } from './GuessRound'
 import type { RoomViewProps } from './Lobby'
 
@@ -58,7 +60,7 @@ export function DjRound({ state, offline, refresh, onLeave, round, secondsLeft }
   return (
     <Screen
       back={false}
-      eyebrow={`Runde ${round.number} von ${room.rounds_total}`}
+      eyebrow={roundLabel(room, round.number)}
       title={round.status === 'closed' ? 'Aufgelöst' : 'Du legst auf'}
       intro={intro}
       aside={<Countdown seconds={secondsLeft} />}
@@ -76,24 +78,7 @@ export function DjRound({ state, offline, refresh, onLeave, round, secondsLeft }
         {offline && <Notice>Keine Verbindung. Wir versuchen es weiter.</Notice>}
         {error && <Notice>{error}</Notice>}
 
-        {video && !consent && (
-          <section className="space-y-4 rounded-knopf bg-kiste-dunkel p-5 leading-6">
-            <p>
-              Die Songs kommen von YouTube. Beim Abspielen bekommt YouTube Daten von deinem Handy. Es gelten die{' '}
-              <a className="underline" href="https://www.youtube.com/t/terms" target="_blank">Nutzungsbedingungen von YouTube</a> und die{' '}
-              <a className="underline" href="https://policies.google.com/privacy" target="_blank">Datenschutzerklärung von Google</a>.
-            </p>
-            <Button
-              className="w-full"
-              onClick={() => {
-                giveYouTubeConsent()
-                setConsent(true)
-              }}
-            >
-              Einverstanden
-            </Button>
-          </section>
-        )}
+        {video && !consent && <YouTubeConsent onAccept={() => setConsent(true)} />}
         {video && consent && (
           <div className="-mx-[22px]">
             <YouTubeVideo key={`${video.id}-${video.start}`} video={video} onPlaying={start} onProblem={() => setProblem(true)} />

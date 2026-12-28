@@ -8,6 +8,8 @@ import { useRoom } from '../game/useRoom'
 import { forgetRoom, loadRoom, type SavedRoom } from '../lib/savedRoom'
 import { Game } from './Game'
 import { Lobby } from './Lobby'
+import { MusicPhone } from './MusicPhone'
+import { Table } from './Table'
 
 /** Raumansicht unter /raum/CODE. Wer nicht dabei ist, landet beim Beitritt. */
 export function Room() {
@@ -59,6 +61,7 @@ function OpenRoom({ saved }: { saved: SavedRoom }) {
     navigate(paths.home)
   }
 
-  const View = state.room.status === 'lobby' ? Lobby : Game
+  const { room, me } = state
+  const View = room.kind === 'tisch' ? (me === room.host_id ? Table : MusicPhone) : room.status === 'lobby' ? Lobby : Game
   return <View state={state} offline={offline} clockOffset={clockOffset} refresh={refresh} onLeave={leave} />
 }

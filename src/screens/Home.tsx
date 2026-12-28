@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { Link } from '../app/Link'
 import { paths, roomPath } from '../app/router'
 import { Vinyl } from '../components/Vinyl'
+import { Wordmark } from '../components/Wordmark'
 import { loadRoom } from '../lib/savedRoom'
 
 const sleeves = [
-  { to: paths.create, title: 'Spiel erstellen', text: 'Raum öffnen und Freunde einladen', look: 'mx-3.5 bg-gelb text-gelb-tinte' },
+  { to: paths.create, title: 'Spiel erstellen', text: 'Am eigenen Handy oder am Spieltisch', look: 'mx-3.5 bg-gelb text-gelb-tinte' },
   { to: paths.join, title: 'Spiel beitreten', text: 'Mit Code oder QR-Code', look: 'mx-2 bg-[#F7B7CE] text-[#3D0A1E]' },
   { to: paths.howTo, title: 'So geht’s', text: 'Regeln lesen und kurz üben', look: 'bg-[#F4F1FF] text-[#241A52]' },
 ]
@@ -16,7 +17,9 @@ export function Home() {
   return (
     <div className="mx-auto flex h-dvh min-h-[560px] max-w-md flex-col overflow-hidden">
       <header className="relative z-10 px-[22px] pt-[calc(env(safe-area-inset-top)+2.5rem)]">
-        <h1 className="schrift-breit -ml-1 text-[76px] leading-[72px] tracking-[-0.04em]">Musik</h1>
+        <h1>
+          <Wordmark className="-ml-1 text-[min(66px,17vw)]" />
+        </h1>
         <p className="mt-3 max-w-64 text-lg leading-6 font-medium text-kiste-hell">
           Hört einen Song und sortiert ihn ins richtige Jahr.
         </p>

@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react'
 
 /** Fragt einmal nach, bevor man den Raum verlässt. */
-export function LeaveButton({ disabled, onLeave }: { disabled?: boolean; onLeave: () => void }) {
+interface Props {
+  disabled?: boolean
+  label?: string
+  confirm?: string
+  onLeave: () => void
+}
+
+export function LeaveButton({ disabled, label = 'Raum verlassen', confirm = 'Wirklich verlassen?', onLeave }: Props) {
   const [asking, setAsking] = useState(false)
 
   // Die Rückfrage verschwindet von selbst wieder, falls man sich vertippt hat.
@@ -13,7 +20,7 @@ export function LeaveButton({ disabled, onLeave }: { disabled?: boolean; onLeave
 
   return (
     <QuietButton disabled={disabled} onClick={() => (asking ? onLeave() : setAsking(true))}>
-      {asking ? 'Wirklich verlassen?' : 'Raum verlassen'}
+      {asking ? confirm : label}
     </QuietButton>
   )
 }

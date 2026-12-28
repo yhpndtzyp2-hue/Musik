@@ -4,7 +4,7 @@ import { djHint } from '../src/game/settings'
 
 describe('Hinweis zur Rundenzahl', () => {
   const hint = (rounds: number, players: number) =>
-    djHint({ rounds, seconds: 45, musicMode: 'wechsel', musicUser: null }, players)
+    djHint({ rounds, target: null, seconds: 45, musicMode: 'wechsel', musicUser: null }, players)
 
   it('sagt, wie oft jeder auflegt', () => {
     expect(hint(12, 4)).toBe('Jeder legt 3-mal auf')

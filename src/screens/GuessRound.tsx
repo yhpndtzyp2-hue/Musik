@@ -7,6 +7,7 @@ import { Screen } from '../components/Screen'
 import { Standings } from '../components/Standings'
 import { Timeline } from '../components/Timeline'
 import { api } from '../game/api'
+import { roundLabel } from '../game/settings'
 import type { RoomState, RoundInfo } from '../game/types'
 import { useAction } from '../game/useAction'
 import type { RoomViewProps } from './Lobby'
@@ -32,11 +33,10 @@ interface NextProps {
 /** Weiter geht es mit dem Host oder dem DJ, alle anderen warten. */
 export function NextRoundButton({ state, round, busy, run }: NextProps) {
   const { room, players, me } = state
-  const isLast = round.number >= room.rounds_total
   if (me === room.host_id || me === round.dj_id) {
     return (
       <Button disabled={busy} onClick={() => void run(() => api.nextRound(room.id, round.number))}>
-        {isLast ? 'Zum Ergebnis' : 'Nächste Runde'}
+        {round.is_last ? 'Zum Ergebnis' : 'Nächste Runde'}
       </Button>
     )
   }
@@ -83,7 +83,7 @@ export function GuessRound({ state, offline, refresh, onLeave, round, secondsLef
   return (
     <Screen
       back={false}
-      eyebrow={`Runde ${round.number} von ${room.rounds_total}`}
+      eyebrow={roundLabel(room, round.number)}
       title={title}
       intro={intro}
       aside={<Countdown seconds={secondsLeft} />}

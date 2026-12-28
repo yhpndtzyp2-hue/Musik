@@ -16,7 +16,8 @@ function note(player: PlayerInfo, { round, room }: RoomState): string {
 
 /** Rangliste, wer die meisten Platten hat, steht oben. */
 export function Standings({ state, showResults = false }: Props) {
-  const ranked = [...state.players].sort((a, b) => Number(b.in_ranking) - Number(a.in_ranking) || b.cards - a.cards)
+  // Tablet und Musik-Handy am Spieltisch sind keine Mitspieler.
+  const ranked = state.players.filter((player) => state.room.kind === 'handys' || player.seat !== null).sort((a, b) => Number(b.in_ranking) - Number(a.in_ranking) || b.cards - a.cards)
   return (
     <ol className="divide-y-2 divide-white/15">
       {ranked.map((player) => (

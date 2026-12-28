@@ -14,11 +14,15 @@ noch.
   - „DJ wechselt“: jede Runde ein anderer Spieler, die Musik kommt aus seinem Handy.
   - „Festes Musik-Handy“: ein Handy bleibt an der Box und spielt jeden Song. Wer es
     bedient, rät im ganzen Spiel nicht mit und steht nicht in der Wertung.
-- **Spielende:** Feste Rundenzahl, die der Host vor dem Start festlegt.
+- **Spieltisch als zweite Spielart:** Ein Tablet liegt in der Mitte, ein weiteres Handy
+  spielt nur die Musik. Jede Person hat einen eigenen, zu ihr gedrehten Bereich. Reihum
+  ordnet ein, wer dran ist, von links alt nach rechts neu.
+- **Spielende:** Der Host wählt. Entweder eine feste Rundenzahl, oder es gewinnt, wer
+  zuerst eine Reihe aus zehn Karten hat (Zahl einstellbar, die Startkarte zählt mit).
 - **Gleiches Jahr:** Hat ein Song dasselbe Jahr wie eine liegende Karte, zählen beide
   Seiten der Karte als richtig.
 - **Aussehen:** Richtung „Plattenkiste“, siehe Abschnitt Gestaltung.
-- **Name:** Wird später entschieden, bis dahin Arbeitstitel „Musik“.
+- **Name:** GROOVIQ. Die beiden O im Schriftzug sind Schallplatten.
 
 ## Bausteine
 
@@ -63,11 +67,11 @@ senden darf kein Handy.
 
 Alle Tabellen liegen im Schema `private`, das von außen nicht erreichbar ist.
 
-- `rooms`: Code, Host, Status, Einstellungen (darunter Rundenzahl und Musik-Modus),
-  aktuelle Runde
+- `rooms`: Code, Spielart (Handys oder Tisch), Host, Status, Einstellungen (darunter
+  Rundenzahl, Kartenziel und Musik-Modus), aktuelle Runde
 - `players`: Raum, Nutzer, Name, Farbe, zuletzt gesehen, ab welcher Runde dabei; der
   Punktestand ist die Zahl der Karten
-- `rounds`: Raum, Nummer, DJ, Status, Startzeit, Ende
+- `rounds`: Raum, Nummer, DJ, am Tisch wer dran ist, Status, Startzeit, Ende
 - `answers`: Runde, Spieler, Position, Ergebnis; eindeutig pro Runde und Spieler
 - `timeline_cards`: Karten in der Zeitleiste eines Spielers
 - `songs`: Titel, Interpret, Jahr, Genre, Region
@@ -92,6 +96,24 @@ DJ bekommt den Link vorher, über `get_dj_song`.
 
 Jedes Handy darf `close_round` anstoßen. Der Server prüft die Bedingung selbst, und
 ein zweiter Aufruf ändert nichts.
+
+## Spieltisch
+
+- Ein Tisch ist ein Raum mit `kind = 'tisch'`. Das Tablet ist der Host (`create_table`).
+  Das Musik-Handy verbindet sich über `/musik?code=…` (`join_table`). Verbindet sich ein
+  zweites, ersetzt es das erste, auch mitten im Spiel.
+- Die Plätze sind Einträge in `players` mit `seat`, im Uhrzeigersinn ab unten. Sie haben
+  kein eigenes Gerät. Das Tablet antwortet für die Person, die dran ist.
+- Jeder Zug ist eine eigene Zeile in `rounds` mit `turn_id`. Wer beginnt, wird ausgelost.
+  Eine angezeigte Runde ist vorbei, wenn alle einmal dran waren.
+- Mit Kartenziel endet das Spiel sofort, wenn jemand genug Karten hat.
+- Geht das Tablet, ist der Tisch weg. Fehlt das Musik-Handy, wartet er auf ein neues.
+- `src/table/layout.ts` rechnet aus, wo welcher Platz liegt (2 bis 8 Personen). Gezeichnet
+  ist der Tisch für 1180 × 820 Punkte und wird auf andere Tablets skaliert. Hochkant liegt
+  er quer.
+- Der Player auf dem Musik-Handy bleibt das ganze Spiel über derselbe. Nach dem ersten
+  Tippen auf Play sollten die nächsten Songs dort von selbst starten. Auf einem echten
+  iPhone ist das noch nicht geprüft. Klappt es nicht, erscheint ein Hinweis.
 
 ## Schwierige Fälle
 
@@ -125,7 +147,7 @@ ein zweiter Aufruf ändert nichts.
   dazu, bestehende Dateien bleiben unverändert.
 - `npm test` baut die Datenbank lokal nach und spielt alle Regeln durch.
 - Voreingestellt sind 12 Runden, 45 Sekunden Ratezeit und höchstens 16 Spieler.
-- Supabase meldet 14 Hinweise „SECURITY DEFINER“. Das ist so gewollt: Es sind genau die
+- Supabase meldet Hinweise „SECURITY DEFINER“. Das ist so gewollt: Es sind genau die
   Funktionen, die die App aufrufen darf, und jede prüft den Aufrufer selbst.
 - Live-Nachrichten funktionieren mit dem echten Server (Test am 28.12.2026: ein neuer
   Mitspieler erscheint nach gut einer Sekunde). Fällt der Live-Kanal aus, fragen die
@@ -199,6 +221,7 @@ src/
   components/   Karten, Zeitleiste, Knöpfe
   game/         Zustand, Serverzeit, Realtime
   audio/        YouTube-Player
+  table/        Spieltisch: Aufbau, Plätze, Tischansicht
   lib/          Supabase-Zugang
 supabase/
   migrations/   Tabellen, Zugriffsregeln, Funktionen
@@ -208,7 +231,6 @@ docs/           Architektur und Fahrplan
 
 ## Noch offen
 
-- Name (bis dahin Arbeitstitel „Musik“)
 - Datenschutzseite und Impressum: nötig, bevor das Spiel über den Freundeskreis hinaus
   verteilt wird
 - Rundenzahl: Vorschlag ist, nur Zahlen anzubieten, bei denen jeder gleich oft DJ ist

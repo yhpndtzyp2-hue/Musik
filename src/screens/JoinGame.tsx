@@ -1,17 +1,14 @@
 import { useState, type FormEvent } from 'react'
-import { navigate, roomPath } from '../app/router'
+import { navigate, paths, roomPath } from '../app/router'
 import { Button } from '../components/Button'
 import { Field } from '../components/Field'
 import { Notice } from '../components/Notice'
 import { Screen } from '../components/Screen'
 import { api } from '../game/api'
-import { cleanName, CODE_LENGTH, isCompleteCode, NAME_MAX, normalizeCode } from '../game/entry'
+import { cleanName, CODE_LENGTH, codeFromLink, isCompleteCode, NAME_MAX, normalizeCode } from '../game/entry'
 import { toGameError } from '../game/errors'
 import { loadName, saveName } from '../lib/savedName'
 import { saveRoom } from '../lib/savedRoom'
-
-/** Ein QR-Code führt auf /beitreten?code=ABCD und füllt den Code schon aus. */
-const codeFromLink = () => normalizeCode(new URLSearchParams(window.location.search).get('code') ?? '')
 
 export function JoinGame() {
   const [code, setCode] = useState(codeFromLink)
@@ -36,6 +33,8 @@ export function JoinGame() {
       navigate(roomPath(room.code), { replace: true })
     } catch (reason) {
       const { key, message } = toGameError(reason)
+      // Der Code gehört zu einem Spieltisch, dort fehlt nur das Musik-Handy.
+      if (key === 'is_table') return navigate(`${paths.music}?code=${code}`, { replace: true })
       setErrors(key === 'room_not_found' ? { code: message } : key === 'name_taken' ? { name: message } : { other: message })
       setBusy(false)
     }
@@ -44,7 +43,7 @@ export function JoinGame() {
   return (
     <Screen
       title="Spiel beitreten"
-      intro="Den Code siehst du auf dem Handy, das den Raum geöffnet hat."
+      intro="Den Code zeigt das Gerät, das den Raum geöffnet hat."
       actions={
         <Button type="submit" form="beitreten" disabled={busy}>
           {busy ? 'Einen Moment …' : 'Beitreten'}

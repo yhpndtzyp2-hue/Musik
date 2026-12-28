@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { appName } from '../app/name'
 import { paths } from '../app/router'
 import { Button } from '../components/Button'
 import { HostSettings, settingsOf } from '../components/HostSettings'
@@ -8,7 +9,7 @@ import { PlayerList } from '../components/PlayerList'
 import { QrCode } from '../components/QrCode'
 import { Screen } from '../components/Screen'
 import { api } from '../game/api'
-import { djHint } from '../game/settings'
+import { djHint, endingText } from '../game/settings'
 import type { RoomState } from '../game/types'
 import { useAction } from '../game/useAction'
 
@@ -33,7 +34,7 @@ export function Lobby({ state, offline, refresh, onLeave }: RoomViewProps) {
   const [copied, setCopied] = useState(false)
 
   const invite = async () => {
-    const data = { title: 'Musik', text: `Spiel mit, der Code ist ${room.code}.`, url: inviteLink }
+    const data = { title: appName, text: `Spiel mit, der Code ist ${room.code}.`, url: inviteLink }
     try {
       if (navigator.share) {
         await navigator.share(data)
@@ -95,7 +96,7 @@ export function Lobby({ state, offline, refresh, onLeave }: RoomViewProps) {
           <section>
             <h2 className="text-xl font-extrabold">So wird gespielt</h2>
             <p className="mt-1 text-lg leading-7 text-kiste-hell">
-              {settings.rounds} {settings.rounds === 1 ? 'Runde' : 'Runden'} mit je {settings.seconds} Sekunden Ratezeit. {djHint(settings, players.length)}.
+              {endingText(settings)} Ihr habt je {settings.seconds} Sekunden Ratezeit. {djHint(settings, players.length)}.
             </p>
           </section>
         )}

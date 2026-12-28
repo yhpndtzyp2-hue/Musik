@@ -6,6 +6,7 @@ export const paths = {
   home: '/',
   create: '/erstellen',
   join: '/beitreten',
+  music: '/musik',
   howTo: '/anleitung',
   linkTest: '/link-test',
   playerTest: '/player-test',

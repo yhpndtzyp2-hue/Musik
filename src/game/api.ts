@@ -27,18 +27,23 @@ async function call<T>(fn: string, args: Record<string, unknown>): Promise<T> {
 export const api = {
   createRoom: (name: string, musicMode: MusicMode) =>
     call<Entry>('create_room', { p_name: name, p_music_mode: musicMode }),
+  createTable: () => call<Entry>('create_table', {}),
+  joinTable: (code: string) => call<Entry>('join_table', { p_code: code }),
+  startTable: (room: string, names: string[], { rounds, seconds, target }: Pick<Settings, 'rounds' | 'seconds' | 'target'>) =>
+    call<void>('start_table', { p_room: room, p_names: names, p_rounds: rounds, p_seconds: seconds, p_target: target }),
   joinRoom: (code: string, name: string) => call<Entry>('join_room', { p_code: code, p_name: name }),
   leaveRoom: (room: string) => call<void>('leave_room', { p_room: room }),
   roomState: (room: string) => call<RoomState>('get_room_state', { p_room: room }),
   heartbeat: (room: string) => call<{ version: number }>('heartbeat', { p_room: room }),
   claimHost: (room: string) => call<boolean>('claim_host', { p_room: room }),
-  updateSettings: (room: string, { rounds, seconds, musicMode, musicUser }: Settings) =>
+  updateSettings: (room: string, { rounds, seconds, target, musicMode, musicUser }: Settings) =>
     call<void>('update_settings', {
       p_room: room,
       p_rounds: rounds,
       p_seconds: seconds,
       p_music_mode: musicMode,
       p_music_user: musicUser,
+      p_target: target,
     }),
   startGame: (room: string) => call<void>('start_game', { p_room: room }),
   djSong: (room: string) => call<SongLinks>('get_dj_song', { p_room: room }),

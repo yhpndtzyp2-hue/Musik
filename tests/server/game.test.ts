@@ -272,6 +272,17 @@ describe('Ganzes Spiel', () => {
     expect(timeline.map((card) => card.year)).toEqual(timeline.map((card) => card.year).sort())
   })
 
+  it('endet mit Kartenziel, sobald jemand genug Karten hat', async () => {
+    await openRoom()
+    await host.call('update_settings', room, 1, 30, 'wechsel', null, 4)
+    expect((await state(lea)).room.target_cards).toBe(4)
+    await host.call('start_game', room)
+    expect(await playToEnd()).toHaveLength(4)
+    const { players, winners } = await state(host)
+    expect(Math.max(...players.map((player) => player.cards))).toBe(4)
+    expect(winners).toEqual(players.filter((player) => player.cards === 4).map((player) => player.id))
+  })
+
   it('lässt das feste Musik-Handy nicht mitraten und nicht gewinnen', async () => {
     await openRoom('fest')
     await host.call('update_settings', room, 3, 30, 'fest', host.id)
