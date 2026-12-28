@@ -27,8 +27,8 @@
 - [x] Supabase-Projekt
 - [x] Tabellen und Zugriffsregeln
 - [x] Spielfunktionen auf dem Server
-- [ ] Anonyme Anmeldung eingeschaltet (laut Besitzer ja, Test mit der App steht aus)
-- [ ] Echtzeit (eingerichtet, Test mit echten Handys steht aus)
+- [x] Anonyme Anmeldung eingeschaltet
+- [x] Echtzeit, mit dem echten Server getestet
 
 ## Phase 4: Multiplayer
 

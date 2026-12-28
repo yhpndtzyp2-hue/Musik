@@ -122,7 +122,9 @@ ein zweiter Aufruf ändert nichts.
 - Voreingestellt sind 12 Runden, 45 Sekunden Ratezeit und höchstens 16 Spieler.
 - Supabase meldet 14 Hinweise „SECURITY DEFINER“. Das ist so gewollt: Es sind genau die
   Funktionen, die die App aufrufen darf, und jede prüft den Aufrufer selbst.
-- Live-Nachrichten sind eingerichtet, aber noch nicht mit echten Handys getestet.
+- Live-Nachrichten funktionieren mit dem echten Server (Test am 28.12.2026: ein neuer
+  Mitspieler erscheint nach gut einer Sekunde). Fällt der Live-Kanal aus, fragen die
+  Handys alle 4 Sekunden selbst nach.
 
 ## Audio
 
