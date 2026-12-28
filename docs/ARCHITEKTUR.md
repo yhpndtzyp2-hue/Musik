@@ -31,39 +31,49 @@ noch.
 ## Grundprinzip: Der Server entscheidet
 
 Das Handy zeigt an und schickt Wünsche („ich lege den Song an Position 3“). Ob das
-gültig und richtig ist, entscheidet eine Funktion in der Datenbank. Handys dürfen
-Tabellen nur lesen, nie direkt beschreiben.
+gültig und richtig ist, entscheidet eine Funktion in der Datenbank. Handys haben auf
+keine Tabelle Zugriff, auch nicht lesend. Sie rufen nur diese Funktionen auf:
 
 | Funktion | Zweck |
 | --- | --- |
-| `create_room` | Raum und eindeutigen Code anlegen |
+| `create_room` | Raum und eindeutigen Code anlegen, alte Räume nach 2 Tagen aufräumen |
 | `join_room` | beitreten oder nach Abbruch zurückkehren |
-| `start_game` | nur Host: Startkarten verteilen, erste Runde anlegen |
+| `leave_room` | Raum verlassen, Host und DJ werden bei Bedarf neu bestimmt |
+| `get_room_state` | der ganze Raumstand, soweit ihn dieser Spieler sehen darf |
+| `update_settings` | nur Host: Rundenzahl, Ratezeit, Musik-Modus |
+| `start_game` | nur Host: Startkarten verteilen, erste Runde anlegen, auch für eine Revanche |
 | `get_dj_song` | nur DJ der laufenden Runde: Link zum Song holen |
 | `start_round` | nur DJ: Runde freigeben, Ratezeit beginnt |
 | `submit_answer` | Position abgeben, genau eine Antwort pro Runde, nicht für den DJ |
 | `close_round` | auswerten, sobald alle außer dem DJ geantwortet haben oder die Zeit um ist |
 | `next_round` | DJ nach Musik-Modus bestimmen und nächsten Song ziehen, nach der letzten Runde das Spiel beenden |
-| `claim_host` | Host übernehmen, wenn der bisherige weg ist |
-| `heartbeat` | „ich bin noch da“ |
+| `skip_round` | nur Host: hängende Runde mit neuem DJ und neuem Song neu beginnen |
+| `claim_host` | Host übergeben, wenn der bisherige seit 45 Sekunden weg ist |
+| `heartbeat` | „ich bin noch da“, beendet nebenbei abgelaufene Runden |
 | `server_time` | Serverzeit, damit die Ratezeit auf allen Handys gleich läuft |
+
+Bei jeder Änderung schickt der Server eine kurze Live-Nachricht an den Raum, und die
+Handys laden den Raumstand neu. Nur Mitspieler dürfen den Kanal ihres Raums hören,
+senden darf kein Handy.
 
 ## Tabellen
 
+Alle Tabellen liegen im Schema `private`, das von außen nicht erreichbar ist.
+
 - `rooms`: Code, Host, Status, Einstellungen (darunter Rundenzahl und Musik-Modus),
   aktuelle Runde
-- `players`: Raum, Nutzer, Name, Farbe, Punkte, zuletzt gesehen
+- `players`: Raum, Nutzer, Name, Farbe, zuletzt gesehen, ab welcher Runde dabei; der
+  Punktestand ist die Zahl der Karten
 - `rounds`: Raum, Nummer, DJ, Status, Startzeit, Ende
 - `answers`: Runde, Spieler, Position, Ergebnis; eindeutig pro Runde und Spieler
 - `timeline_cards`: Karten in der Zeitleiste eines Spielers
-- `songs`: Titel, Interpret, Jahr, Genre, Region (nicht lesbar für Handys)
+- `songs`: Titel, Interpret, Jahr, Genre, Region
 - `song_sources`: Links zu einem Song je Streaming-Dienst, getrennt von den Metadaten
-  (nicht lesbar für Handys)
-- `round_secrets`: welcher Song in welcher Runde läuft (nicht lesbar für Handys)
+- `round_secrets`: welcher Song in welcher Runde läuft
+- `used_songs`: welche Songs in diesem Raum schon vorkamen
 
-`round_secrets` ist eine eigene Tabelle, weil Zugriffsregeln ganze Zeilen freigeben
-und nicht einzelne Spalten. Stünde der Song in `rounds`, könnte man ihn vor der
-Auflösung mitlesen. Titel und Jahr werden erst nach `close_round` ausgeliefert. Nur der
+`round_secrets` ist eine eigene Tabelle, damit der Song nie versehentlich mit der Runde
+ausgeliefert wird. Titel und Jahr werden erst nach `close_round` ausgeliefert. Nur der
 DJ bekommt den Link vorher, über `get_dj_song`.
 
 ## Ablauf einer Runde
@@ -91,7 +101,7 @@ ein zweiter Aufruf ändert nichts.
 | DJ ist in der Streaming-App | Sein Lebenszeichen fehlt so lange. Während seiner Runde gilt er nicht als weg, auch nicht als Host |
 | Musik läuft nach der Runde weiter | Unsere App kann die Streaming-App nicht stoppen. Der DJ bekommt bei der Auflösung den Hinweis, die Musik zu pausieren |
 | DJ kommt nicht zurück | Der Host kann die Runde abbrechen, der nächste Spieler wird DJ |
-| Manipulation | Keine Schreibrechte, Auswertung nur auf dem Server |
+| Manipulation | Kein Zugriff auf Tabellen, Auswertung nur auf dem Server |
 
 ## Besonderheiten am iPhone
 
@@ -102,6 +112,17 @@ ein zweiter Aufruf ändert nichts.
 - Ziehen kollidiert leicht mit dem Scrollen. Deshalb zusätzlich: Lücke antippen, um
   den Song abzulegen.
 - Abstände für Dynamic Island und Home-Balken einplanen.
+
+## Supabase
+
+- Projekt „Musik“, Kennung `rqeqxiddmbkzasyfgxjk`, Standort Frankfurt, kostenloser Tarif.
+- Der Aufbau steht in `supabase/migrations/`. Änderungen kommen immer als neue Datei
+  dazu, bestehende Dateien bleiben unverändert.
+- `npm test` baut die Datenbank lokal nach und spielt alle Regeln durch.
+- Voreingestellt sind 12 Runden, 45 Sekunden Ratezeit und höchstens 16 Spieler.
+- Supabase meldet 14 Hinweise „SECURITY DEFINER“. Das ist so gewollt: Es sind genau die
+  Funktionen, die die App aufrufen darf, und jede prüft den Aufrufer selbst.
+- Live-Nachrichten sind eingerichtet, aber noch nicht mit echten Handys getestet.
 
 ## Audio
 
@@ -177,6 +198,7 @@ docs/           Architektur und Fahrplan
 - Streaming-Dienste, für die es Links gibt (Spotify, Apple Music oder beide)
 - Rundenzahl: Vorschlag ist, nur Zahlen anzubieten, bei denen jeder gleich oft DJ ist
   (nur im Modus „DJ wechselt“)
-- Gleichstand nach der letzten Runde: Vorschlag ist eine Stichrunde
+- Gleichstand nach der letzten Runde: Vorschlag ist eine Stichrunde. Bis dahin gewinnen
+  alle mit den meisten Karten gemeinsam
 - Songliste (vor Phase 5): Vorschlag ist, dass immer das Jahr der Erstveröffentlichung
   zählt, nicht das von Remaster oder Best-of

@@ -19,15 +19,16 @@
 - [x] Farben, Schrift, Kartenoptik: Richtung „Plattenkiste“
 - [x] Startseite, Navigation, Anleitung mit Übung
 - [x] Startseite auf dem iPhone des Besitzers geprüft, auch vom Home-Bildschirm
-- [ ] Übung und Formulare auf dem iPhone des Besitzers geprüft
+- [x] Übung auf dem iPhone des Besitzers geprüft
 - [ ] Name
 
 ## Phase 3: Backend
 
-- [ ] Supabase-Projekt
-- [ ] Tabellen und Zugriffsregeln
-- [ ] Spielfunktionen auf dem Server
-- [ ] Echtzeit
+- [x] Supabase-Projekt
+- [x] Tabellen und Zugriffsregeln
+- [x] Spielfunktionen auf dem Server
+- [ ] Anonyme Anmeldung eingeschaltet
+- [ ] Echtzeit (eingerichtet, Test mit echten Handys steht aus)
 
 ## Phase 4: Multiplayer
 
