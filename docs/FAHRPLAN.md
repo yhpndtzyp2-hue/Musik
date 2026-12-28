@@ -35,26 +35,30 @@
 - [x] Spielräume mit Code und QR-Code
 - [x] Beitritt und Lobby
 - [x] Synchronisierung, Wiederbeitritt, Host-Wechsel (mit simulierten Handys getestet)
-- [ ] Mit zwei echten Handys getestet
+- [x] Einladen und Beitreten vom Besitzer mit echten Handys geprüft
 
 ## Phase 5: Spielmechanik
 
-- [ ] Songliste mit Jahr der Erstveröffentlichung
-- [ ] Songauswahl
-- [ ] Musik-Modi: DJ wechselt jede Runde oder festes Musik-Handy
-- [ ] Zeitleiste mit Ziehen und Antippen
-- [ ] Punkte, Rundenauswertung, Gewinner, neue Runde
+- [x] Songliste mit Jahr der Erstveröffentlichung: 223 Songs in der Datenbank
+- [x] Songauswahl: jeder Song höchstens einmal pro Raum
+- [x] Musik-Modi: DJ wechselt jede Runde oder festes Musik-Handy
+- [x] Zeitleiste mit Ziehen und Antippen
+- [x] Punkte, Rundenauswertung, Gewinner, neue Runde (mit simulierten Handys getestet)
+- [ ] Ganzes Spiel mit echten Handys gespielt
+- [ ] Gleichstand und Rundenzahl entschieden
 
 ## Phase 6: Musik
 
-- [x] Audioquelle entschieden: DJ öffnet den Song in seiner Streaming-App
-- [ ] Links je Streaming-Dienst
-- [ ] Spotify ohne Premium, Apple Music und Start vom Home-Bildschirm getestet
-- [ ] Wechsel zwischen Spiel und Streaming-App auf echten iPhones getestet
+- [x] Audioquelle entschieden: YouTube-Player in unserer App
+- [x] Player, Zustimmung vor dem ersten Video, „Anderen Song nehmen“
+- [x] Bei jedem Video geprüft, dass es zum Song gehört
+- [ ] Abspielen auf dem iPhone des Besitzers getestet
+- [ ] Gesperrte Videos ersetzt
 
 ## Phase 7: Fertigstellung
 
 - [ ] Alle Funktionen auf echten iPhones getestet
+- [ ] Datenschutzseite und Impressum
 - [ ] Installierbar als App
 - [ ] Fertige Fassung aus `main` auf Vercel veröffentlicht
 

@@ -5,11 +5,14 @@ noch.
 
 ## Entscheidungen des Besitzers (28.12.2026)
 
-- **Musik:** Pro Runde ist ein Spieler DJ. Er öffnet den Song in seiner eigenen
-  Streaming-App und sieht dabei Titel und Jahr, deshalb rät er in dieser Runde nicht mit.
+- **Musik:** Pro Runde ist ein Spieler DJ. Der Song läuft als YouTube-Video in unserer
+  App, nur auf seinem Handy und ohne Abo. Er sieht dabei Titel und Jahr, deshalb rät er
+  in dieser Runde nicht mit.
+- **Songliste:** Überwiegend internationale Hits quer durch die Stile, auch Hip-Hop, dazu
+  einige bekannte deutsche Songs. Jahre 1900 bis heute, mehrere Songs pro Jahr erlaubt.
 - **Zwei Musik-Modi:** Der Host wählt vor dem Spiel.
   - „DJ wechselt“: jede Runde ein anderer Spieler, die Musik kommt aus seinem Handy.
-  - „Festes Musik-Handy“: ein Handy bleibt an der Box und öffnet jeden Song. Wer es
+  - „Festes Musik-Handy“: ein Handy bleibt an der Box und spielt jeden Song. Wer es
     bedient, rät im ganzen Spiel nicht mit und steht nicht in der Wertung.
 - **Spielende:** Feste Rundenzahl, die der Host vor dem Start festlegt.
 - **Gleiches Jahr:** Hat ein Song dasselbe Jahr wie eine liegende Karte, zählen beide
@@ -68,7 +71,8 @@ Alle Tabellen liegen im Schema `private`, das von außen nicht erreichbar ist.
 - `answers`: Runde, Spieler, Position, Ergebnis; eindeutig pro Runde und Spieler
 - `timeline_cards`: Karten in der Zeitleiste eines Spielers
 - `songs`: Titel, Interpret, Jahr, Genre, Region
-- `song_sources`: Links zu einem Song je Streaming-Dienst, getrennt von den Metadaten
+- `song_sources`: Link zum YouTube-Video, getrennt von den Metadaten, dazu wie oft ein DJ
+  gemeldet hat, dass es nicht läuft. Andere Dienste sind möglich, aber nicht befüllt
 - `round_secrets`: welcher Song in welcher Runde läuft
 - `used_songs`: welche Songs in diesem Raum schon vorkamen
 
@@ -79,7 +83,8 @@ DJ bekommt den Link vorher, über `get_dj_song`.
 ## Ablauf einer Runde
 
 1. Der Server bestimmt den DJ und zieht einen Song, der in diesem Raum noch nicht lief.
-2. Der DJ tippt auf „Song öffnen“. Seine Streaming-App geht auf, die Ratezeit beginnt.
+2. Der DJ startet das Video in unserer App. Sobald es wirklich spielt, beginnt die
+   Ratezeit. Läuft es nicht, holt „Anderen Song nehmen“ einen neuen Song.
 3. Alle anderen hören zu, legen den Song in ihre Zeitleiste und bestätigen.
 4. Haben alle außer dem DJ geantwortet oder ist die Zeit um, wertet der Server aus.
 5. Alle sehen Auflösung, Punkte und den neuen Stand.
@@ -98,15 +103,15 @@ ein zweiter Aufruf ändert nichts.
 | Verspätete Antwort | Der Server vergleicht mit dem Rundenende und lehnt ab |
 | Verspäteter Spieler | Kommt ab der nächsten Runde dazu, mit eigener Startkarte |
 | Host weg | Nach Ausbleiben des Lebenszeichens übernimmt der am längsten anwesende Spieler |
-| DJ ist in der Streaming-App | Sein Lebenszeichen fehlt so lange. Während seiner Runde gilt er nicht als weg, auch nicht als Host |
-| Musik läuft nach der Runde weiter | Unsere App kann die Streaming-App nicht stoppen. Der DJ bekommt bei der Auflösung den Hinweis, die Musik zu pausieren |
+| DJ verlässt die App | Das Video hält an, sein Lebenszeichen fehlt. Während seiner Runde gilt er nicht als weg, auch nicht als Host |
+| Video gesperrt oder gelöscht | Der DJ nimmt einen anderen Song (`replace_song`), abgegebene Antworten der Runde verfallen, der Server zählt das Problem beim Song mit |
 | DJ kommt nicht zurück | Der Host kann die Runde abbrechen, der nächste Spieler wird DJ |
 | Manipulation | Kein Zugriff auf Tabellen, Auswertung nur auf dem Server |
 
 ## Besonderheiten am iPhone
 
-- Beim Öffnen der Streaming-App pausiert iOS unsere App. Kommt der DJ zurück, lädt sie
-  den Raumstand neu.
+- Wechselt jemand in eine andere App, pausiert iOS unsere App. Beim Zurückkommen lädt
+  sie den Raumstand neu. Der DJ muss die App während des Songs offen lassen.
 - Ein QR-Code öffnet Safari, nicht die installierte App. Beide haben getrennte
   Speicher. Der Beitritt muss deshalb ohne Installation vollständig funktionieren.
 - Ziehen kollidiert leicht mit dem Scrollen. Deshalb zusätzlich: Lücke antippen, um
@@ -128,32 +133,39 @@ ein zweiter Aufruf ändert nichts.
 
 ## Audio
 
-Entschieden: Der DJ der Runde öffnet den Song per Link in seiner eigenen Streaming-App.
-Die Musik läuft nur auf seinem Handy oder dem Lautsprecher, mit dem es verbunden ist.
-Ein gemeinsamer Tonstart auf allen Handys entfällt damit.
+Entschieden am 28.12.2026: Der Song läuft im YouTube-Player in unserer App, nur auf dem
+Handy des DJs. Das kostet nichts und braucht kein Abo. Vorher war geplant, den Song in
+der Streaming-App des DJs zu öffnen (mit Spotify Premium getestet, funktioniert).
 
-Das Öffnen der Links steckt in einem eigenen Baustein. So lässt sich die Quelle später
-austauschen, ohne das Spiel zu ändern.
+Regeln von YouTube, an die sich die App hält:
 
-Recherchestand 27.12.2026:
+- Der Player bleibt sichtbar, mindestens 200 × 200 Pixel, ohne etwas darüber. Nur Ton ist
+  nicht erlaubt, Abspielen im Hintergrund auch nicht.
+- Vor dem ersten Video stimmt der DJ zu. Der Hinweis verlinkt die Bedingungen von YouTube.
+- YouTube kann Werbung zeigen.
+- Musikquizze sind in den Regeln weder ausdrücklich erlaubt noch verboten.
+
+Der Player steckt in `src/audio/youtube.ts`, damit sich die Quelle austauschen lässt.
+Die Seite `/player-test#KENNUNG,KENNUNG` prüft einzelne Videos. Im Browser von Claude
+hält YouTube die Zugriffe für einen Bot, dort lässt sich das Abspielen nicht prüfen.
+
+Nicht gewählt (Recherche 27.12.2026):
 
 - Apple (iTunes Search API): Hörproben nicht zur Unterhaltung erlaubt.
-- Spotify: Entwicklerrichtlinie verbietet Spiele und Quizze. Zu einfachen Links ohne
-  Programmierschnittstelle sagt sie nichts. Wir nutzen deshalb nur Links, nicht die
-  Schnittstelle. Ausdrücklich erlaubt ist das damit nicht.
+- Spotify: Entwicklerrichtlinie verbietet Spiele und Quizze.
 - Deezer: Hörproben vorhanden, Spiele ungeklärt, keine Lizenz erhältlich.
-- Apple Music im Browser (MusicKit): braucht ein kostenpflichtiges Entwicklerkonto, ob
-  Quizspiele erlaubt sind, ist ungeklärt. Nicht gewählt.
+- Apple Music im Browser (MusicKit): braucht ein kostenpflichtiges Entwicklerkonto.
 
-Test auf dem iPhone des Besitzers (28.12.2026, Safari, Spotify Premium): Die Spotify-App
-öffnet sich mit dem richtigen Song, er startet von selbst. Sie zeigt Titel und Jahr.
-Die Musik läuft weiter, wenn man zu Safari zurückwechselt.
+## Songliste
 
-Noch nicht getestet:
+Stand 28.12.2026: 223 Songs von 1908 bis 2026, davon 20 deutsche und 38 Hip-Hop. Die
+Liste steht nur in der Datenbank (`private.songs`, `private.song_sources`).
 
-- Spotify ohne Premium
-- Apple Music
-- Start vom Home-Bildschirm statt aus Safari
+- Es zählt das Jahr der ersten Veröffentlichung dieser Fassung, nicht das von Remaster
+  oder Best-of. Kam ein Song zuerst auf einem Album heraus, zählt das Jahr des Albums.
+- Bei jedem Video ist geprüft, dass es existiert und Titel und Interpret stimmen. Ob es
+  sich in der App abspielen lässt, zeigt erst das echte Handy.
+- Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video.
 
 ## Kostenlose Tarife
 
@@ -175,7 +187,7 @@ unten neu.
 - **Unbekannter Song:** neutrale Hülle aus Packpapier, damit die Farbe nichts verrät.
 - **Schrift:** Archivo, für Jahreszahlen und Titel breit und fett. Sie liegt im Projekt,
   es wird nichts von Google geladen.
-- **Bedienung:** Pfeile oder Tippen auf eine Stelle in der Kiste. Ziehen folgt in Phase 5.
+- **Bedienung:** Ziehen, Pfeile oder Tippen auf eine Stelle in der Kiste.
 - Farben und Abstände stehen zentral in `src/index.css`.
 
 ## Geplante Ordner
@@ -186,7 +198,7 @@ src/
   screens/      Startseite, Beitritt, Lobby, Runde, Auswertung, Ergebnis
   components/   Karten, Zeitleiste, Knöpfe
   game/         Zustand, Serverzeit, Realtime
-  audio/        Song-Links in der Streaming-App öffnen
+  audio/        YouTube-Player
   lib/          Supabase-Zugang
 supabase/
   migrations/   Tabellen, Zugriffsregeln, Funktionen
@@ -197,10 +209,9 @@ docs/           Architektur und Fahrplan
 ## Noch offen
 
 - Name (bis dahin Arbeitstitel „Musik“)
-- Streaming-Dienste, für die es Links gibt (Spotify, Apple Music oder beide)
+- Datenschutzseite und Impressum: nötig, bevor das Spiel über den Freundeskreis hinaus
+  verteilt wird
 - Rundenzahl: Vorschlag ist, nur Zahlen anzubieten, bei denen jeder gleich oft DJ ist
   (nur im Modus „DJ wechselt“)
 - Gleichstand nach der letzten Runde: Vorschlag ist eine Stichrunde. Bis dahin gewinnen
   alle mit den meisten Karten gemeinsam
-- Songliste (vor Phase 5): Vorschlag ist, dass immer das Jahr der Erstveröffentlichung
-  zählt, nicht das von Remaster oder Best-of
