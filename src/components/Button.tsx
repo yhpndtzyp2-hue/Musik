@@ -4,7 +4,7 @@ export function Button({ className = '', type = 'button', ...rest }: ButtonHTMLA
   return (
     <button
       type={type}
-      className={`min-h-16 flex-1 rounded-knopf bg-gelb px-5 text-xl font-extrabold text-gelb-tinte active:translate-y-px ${className}`}
+      className={`min-h-16 flex-1 rounded-knopf bg-gelb px-5 text-xl font-extrabold text-gelb-tinte active:translate-y-px disabled:bg-white/15 disabled:text-white ${className}`}
       {...rest}
     />
   )

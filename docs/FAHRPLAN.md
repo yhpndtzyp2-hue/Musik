@@ -27,14 +27,15 @@
 - [x] Supabase-Projekt
 - [x] Tabellen und Zugriffsregeln
 - [x] Spielfunktionen auf dem Server
-- [ ] Anonyme Anmeldung eingeschaltet
+- [ ] Anonyme Anmeldung eingeschaltet (laut Besitzer ja, Test mit der App steht aus)
 - [ ] Echtzeit (eingerichtet, Test mit echten Handys steht aus)
 
 ## Phase 4: Multiplayer
 
-- [ ] Spielräume mit Code und QR-Code
-- [ ] Beitritt und Lobby
-- [ ] Synchronisierung, Wiederbeitritt, Host-Wechsel
+- [x] Spielräume mit Code und QR-Code
+- [x] Beitritt und Lobby
+- [x] Synchronisierung, Wiederbeitritt, Host-Wechsel (mit simulierten Handys getestet)
+- [ ] Mit zwei echten Handys getestet
 
 ## Phase 5: Spielmechanik
 

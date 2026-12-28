@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link } from '../app/Link'
-import { paths } from '../app/router'
+import { paths, roomPath } from '../app/router'
 import { Vinyl } from '../components/Vinyl'
+import { loadRoom } from '../lib/savedRoom'
 
 const sleeves = [
   { to: paths.create, title: 'Spiel erstellen', text: 'Raum öffnen und Freunde einladen', look: 'mx-3.5 bg-gelb text-gelb-tinte' },
@@ -9,6 +11,8 @@ const sleeves = [
 ]
 
 export function Home() {
+  const [lastRoom] = useState(loadRoom)
+
   return (
     <div className="mx-auto flex h-dvh min-h-[560px] max-w-md flex-col overflow-hidden">
       <header className="relative z-10 px-[22px] pt-[calc(env(safe-area-inset-top)+2.5rem)]">
@@ -23,6 +27,14 @@ export function Home() {
       </div>
 
       <nav aria-label="Hauptmenü" className="relative">
+        {lastRoom && (
+          <Link
+            to={roomPath(lastRoom.code)}
+            className="mx-5 block rounded-t-huelle bg-papier px-5 pt-3 pb-4 text-papier-tinte shadow-huelle active:brightness-95"
+          >
+            <span className="block text-xl leading-7 font-extrabold">Zurück in Raum {lastRoom.code}</span>
+          </Link>
+        )}
         {sleeves.map(({ to, title, text, look }) => (
           <Link
             key={to}

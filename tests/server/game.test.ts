@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { isCorrectPosition } from '../../src/game/timeline'
-import { createServer, type Player, type RoomState, type Server } from './testServer'
+import type { RoomState } from '../../src/game/types'
+import { createServer, type Player, type Server } from './testServer'
 
 let server: Server
 let host: Player

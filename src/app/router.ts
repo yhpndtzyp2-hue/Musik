@@ -1,5 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
+export const roomPath = (code: string) => `/raum/${code}`
+
 export const paths = {
   home: '/',
   create: '/erstellen',
@@ -19,9 +21,10 @@ function subscribe(listener: () => void) {
   }
 }
 
-export function navigate(path: string) {
+/** Mit `replace` landet man über „Zurück“ nicht noch einmal auf der alten Ansicht. */
+export function navigate(path: string, { replace = false } = {}) {
   if (path !== window.location.pathname + window.location.search) {
-    window.history.pushState(null, '', path)
+    window.history[replace ? 'replaceState' : 'pushState'](null, '', path)
   }
   window.scrollTo(0, 0)
   listeners.forEach((listener) => listener())

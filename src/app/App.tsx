@@ -5,7 +5,8 @@ import { HowTo } from '../screens/HowTo'
 import { JoinGame } from '../screens/JoinGame'
 import { LinkTest } from '../screens/LinkTest'
 import { NotFound } from '../screens/NotFound'
-import { paths, usePath } from './router'
+import { Room } from '../screens/Room'
+import { paths, roomPath, usePath } from './router'
 
 const appName = 'Musik'
 
@@ -19,7 +20,9 @@ const screens: Record<string, { title: string; view: () => React.JSX.Element }> 
 
 export function App() {
   const path = usePath()
-  const { title, view: View } = screens[path] ?? { title: 'Seite nicht gefunden', view: NotFound }
+  const { title, view: View } = path.startsWith(roomPath(''))
+    ? { title: 'Raum', view: Room }
+    : (screens[path] ?? { title: 'Seite nicht gefunden', view: NotFound })
 
   useEffect(() => {
     document.title = title === appName ? appName : `${title} – ${appName}`

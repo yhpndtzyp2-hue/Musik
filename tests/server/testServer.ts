@@ -32,31 +32,6 @@ export interface Player {
   sql: (query: string) => Promise<unknown[]>
 }
 
-export interface RoomState {
-  me: string
-  room: {
-    code: string
-    status: string
-    host_id: string
-    music_mode: string
-    music_user: string | null
-    current_round: number
-    version: number
-  }
-  players: { id: string; name: string; cards: number; online: boolean; answered: boolean; in_ranking: boolean }[]
-  winners: string[] | null
-  timeline: { year: number; title: string; round: number }[]
-  round: {
-    number: number
-    dj_id: string
-    status: string
-    ends_at: string | null
-    my_position: number | null
-    song: { year: number; title: string } | null
-    results: Record<string, boolean> | null
-  } | null
-}
-
 let template: Promise<PGlite> | undefined
 let open: PGlite | undefined
 
