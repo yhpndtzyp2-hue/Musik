@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { loadYouTube, PLAYING, type YouTubePlayer } from '../audio/youtube'
+import { loadYouTube, PLAYER_HOST, PLAYING, type YouTubePlayer } from '../audio/youtube'
 import { Button } from '../components/Button'
 import { Screen } from '../components/Screen'
 
@@ -41,7 +41,7 @@ export function PlayerTest() {
         const timer = setTimeout(() => finish('startet nicht'), 9000)
         void loadYouTube().then((api) => {
           player = new api.Player(slot, {
-            host: 'https://www.youtube-nocookie.com',
+            host: PLAYER_HOST,
             videoId: id,
             width: '100%',
             height: '100%',

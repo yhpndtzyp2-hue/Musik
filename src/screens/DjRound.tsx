@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
+import { isBlocked, mayReplace, songPlays } from '../audio/blocked'
 import { parseVideo } from '../audio/youtube'
 import { Button } from '../components/Button'
 import { LeaveButton, QuietButton } from '../components/LeaveButton'
 import { Notice } from '../components/Notice'
+import { PauseButton, pauseText, ResumeButton } from '../components/Pause'
 import { Screen } from '../components/Screen'
 import { Standings } from '../components/Standings'
 import { YouTubeConsent } from '../components/YouTubeConsent'
@@ -23,7 +25,9 @@ export function DjRound({ state, offline, refresh, onLeave, round, secondsLeft }
   const { busy, error, run } = useAction(refresh)
   const [links, setLinks] = useState<SongLinks>()
   const [consent, setConsent] = useState(hasYouTubeConsent)
-  const [problem, setProblem] = useState(false)
+  const [problem, setProblem] = useState<'gesperrt' | 'tippen'>()
+  const [wasReplaced, setWasReplaced] = useState(false)
+  const isPaused = room.paused_at !== null
 
   // Nach „Anderer Song“ ändert sich der Raumstand, dann kommt hier der neue Link an.
   const isWaiting = round.status === 'waiting'
@@ -42,30 +46,48 @@ export function DjRound({ state, offline, refresh, onLeave, round, secondsLeft }
   }, [room.id, room.version, isWaiting])
 
   const video = links?.youtube ? parseVideo(links.youtube) : null
-  useEffect(() => setProblem(false), [links])
+  useEffect(() => setProblem(undefined), [links])
 
   const start = useCallback(() => {
     if (isWaiting) void run(() => api.startRound(room.id, round.number))
   }, [isWaiting, run, room.id, round.number])
 
+  const plays = () => {
+    songPlays()
+    setProblem(undefined)
+    start()
+  }
+  const fails = (code: number | null) => {
+    if (round.status === 'closed') return
+    if (links?.youtube && isBlocked(code) && mayReplace()) {
+      setWasReplaced(true)
+      void run(() => api.replaceSong(room.id, round.number, code, links.youtube))
+    } else setProblem('gesperrt')
+  }
+
   const guessers = players.filter((player) => player.id !== round.dj_id && player.active)
   const answered = guessers.filter((player) => player.answered).length
 
-  const intro = isWaiting
-    ? 'Tippe im Video auf Play. Sobald die Musik läuft, beginnt die Ratezeit. Nicht verraten, was läuft!'
-    : round.status === 'guessing'
-      ? `${answered} von ${guessers.length} haben einsortiert`
-      : 'Alle sehen jetzt die Auflösung.'
+  const intro = isPaused
+    ? pauseText(state, secondsLeft)
+    : isWaiting
+      ? 'Tippe im Video auf Play. Sobald die Musik läuft, beginnt die Ratezeit. Nicht verraten, was läuft!'
+      : round.status === 'guessing'
+        ? `${answered} von ${guessers.length} haben einsortiert`
+        : 'Alle sehen jetzt die Auflösung.'
 
   return (
     <Screen
       back={false}
       eyebrow={roundLabel(room, round.number)}
-      title={round.status === 'closed' ? 'Aufgelöst' : 'Du legst auf'}
+      corner={<PauseButton state={state} busy={busy} run={run} />}
+      title={isPaused ? 'Pause' : round.status === 'closed' ? 'Aufgelöst' : 'Du legst auf'}
       intro={intro}
       aside={<Countdown seconds={secondsLeft} />}
       actions={
-        round.status === 'closed' ? (
+        isPaused ? (
+          <ResumeButton state={state} busy={busy} run={run} />
+        ) : round.status === 'closed' ? (
           <NextRoundButton state={state} round={round} busy={busy} run={run} />
         ) : isWaiting && consent ? (
           <Button disabled={busy || !links} onClick={start}>
@@ -81,12 +103,21 @@ export function DjRound({ state, offline, refresh, onLeave, round, secondsLeft }
         {video && !consent && <YouTubeConsent onAccept={() => setConsent(true)} />}
         {video && consent && (
           <div className="-mx-[22px]">
-            <YouTubeVideo key={`${video.id}-${video.start}`} video={video} onPlaying={start} onProblem={() => setProblem(true)} />
+            <YouTubeVideo
+              key={`${video.id}-${video.start}`}
+              video={video}
+              paused={isPaused}
+              onPlaying={plays}
+              onProblem={fails}
+              onBlocked={() => setProblem('tippen')}
+            />
           </div>
         )}
-        {problem && round.status !== 'closed' && <Notice>Dieses Video lässt sich hier nicht abspielen. Nimm einen anderen Song.</Notice>}
+        {problem === 'gesperrt' && round.status !== 'closed' && <Notice>Dieses Video lässt sich hier nicht abspielen. Nimm einen anderen Song.</Notice>}
+        {problem === 'tippen' && round.status === 'guessing' && !isPaused && <Notice>Tippe im Video auf Play, damit die Musik weiterläuft.</Notice>}
+        {wasReplaced && isWaiting && !problem && !isPaused && <Notice>Das Video davor war gesperrt. Das hier ist ein anderer Song.</Notice>}
 
-        {round.status !== 'closed' && (
+        {round.status !== 'closed' && !isPaused && (
           <div className="space-y-2.5">
             <QuietButton disabled={busy} onClick={() => void run(() => api.replaceSong(room.id, round.number))}>
               Anderen Song nehmen

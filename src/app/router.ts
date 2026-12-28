@@ -9,6 +9,7 @@ export const paths = {
   music: '/musik',
   howTo: '/anleitung',
   owner: '/besitzer',
+  songs: '/besitzer/lieder',
   linkTest: '/link-test',
   playerTest: '/player-test',
 } as const

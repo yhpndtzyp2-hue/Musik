@@ -49,7 +49,9 @@
 - [x] Spieltisch: Datenbank erweitert und vom Besitzer für die Live-Seite freigegeben (28.12.2026)
 - [x] Private Seite: Zugang nur mit Erlaubnis des Besitzers (mit simulierten Geräten getestet)
 - [x] Private Seite: Datenbank erweitert und vom Besitzer für die Live-Seite freigegeben (28.12.2026)
-- [ ] Private Seite: Passwort vom Besitzer festgelegt, erst danach ist die Tür zu
+- [x] Private Seite: Passwort vom Besitzer festgelegt, die Tür ist zu (28.12.2026)
+- [x] Pause für Handys, Musik-Handy und Tablet (mit simulierten Geräten getestet)
+- [ ] Pause: vom Besitzer für die Live-Seite freigegeben
 - [ ] Ganzes Spiel mit echten Handys gespielt
 - [ ] Spieltisch mit echtem Tablet gespielt
 - [ ] Gleichstand und Rundenzahl entschieden
@@ -61,6 +63,9 @@
 - [x] Bei jedem Video geprüft, dass es zum Song gehört
 - [ ] Abspielen auf dem iPhone des Besitzers getestet
 - [ ] Am Musik-Handy starten die nächsten Songs auf dem iPhone von selbst
+- [x] Gesperrte Videos ersetzt die App im Spiel von selbst
+- [x] Prüfseite für alle Videos auf dem Handy des Besitzers (mit simuliertem Handy getestet)
+- [ ] Alle Videos auf dem iPhone des Besitzers geprüft
 - [ ] Gesperrte Videos ersetzt
 
 ## Phase 7: Fertigstellung

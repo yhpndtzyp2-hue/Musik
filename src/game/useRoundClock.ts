@@ -8,8 +8,8 @@ import { useSecondsLeft } from './useSecondsLeft'
  * nur einmal aus und lässt Antworten noch 2 Sekunden nach, falls das Netz langsam ist.
  */
 export function useRoundClock({ room, round }: RoomState, clockOffset: number, refresh: () => Promise<boolean>): number | null {
-  const secondsLeft = useSecondsLeft(round?.status === 'guessing' ? round.ends_at : null, clockOffset)
-  const isOver = secondsLeft === 0
+  const secondsLeft = useSecondsLeft(round?.status === 'guessing' ? round.ends_at : null, clockOffset, room.paused_at)
+  const isOver = secondsLeft === 0 && !room.paused_at
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {

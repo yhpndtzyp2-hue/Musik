@@ -20,6 +20,7 @@ noch.
   ordnet ein, wer dran ist, von links alt nach rechts neu.
 - **Spielende:** Der Host wählt. Entweder eine feste Rundenzahl, oder es gewinnt, wer
   zuerst eine Reihe aus zehn Karten hat (Zahl einstellbar, die Startkarte zählt mit).
+- **Pause:** Jeder im Raum kann das Spiel anhalten und weiterlaufen lassen.
 - **Gleiches Jahr:** Hat ein Song dasselbe Jahr wie eine liegende Karte, zählen beide
   Seiten der Karte als richtig.
 - **Zugang:** Die Seite ist privat. Rein kommt nur, wen der Besitzer einzeln erlaubt.
@@ -62,7 +63,8 @@ keine Tabelle Zugriff, auch nicht lesend. Sie rufen nur diese Funktionen auf:
 | `server_time` | Serverzeit, damit die Ratezeit auf allen Handys gleich läuft |
 
 Dazu kommen `create_table`, `join_table` und `start_table` für den Spieltisch,
-`replace_song` für einen anderen Song und die Funktionen aus dem Abschnitt Zugang.
+`pause_game` und `resume_game` für die Pause, `replace_song` für einen anderen Song sowie
+die Funktionen aus den Abschnitten Zugang und Songliste.
 
 Bei jeder Änderung schickt der Server eine kurze Live-Nachricht an den Raum, und die
 Handys laden den Raumstand neu. Nur Mitspieler dürfen den Kanal ihres Raums hören,
@@ -73,7 +75,7 @@ senden darf kein Handy.
 Alle Tabellen liegen im Schema `private`, das von außen nicht erreichbar ist.
 
 - `rooms`: Code, Spielart (Handys oder Tisch), Host, Status, Einstellungen (darunter
-  Rundenzahl, Kartenziel und Musik-Modus), aktuelle Runde
+  Rundenzahl, Kartenziel und Musik-Modus), aktuelle Runde, seit wann und von wem angehalten
 - `players`: Raum, Nutzer, Name, Farbe, zuletzt gesehen, ab welcher Runde dabei; der
   Punktestand ist die Zahl der Karten
 - `rounds`: Raum, Nummer, DJ, am Tisch wer dran ist, Status, Startzeit, Ende
@@ -82,6 +84,7 @@ Alle Tabellen liegen im Schema `private`, das von außen nicht erreichbar ist.
 - `songs`: Titel, Interpret, Jahr, Genre, Region
 - `song_sources`: Link zum YouTube-Video, getrennt von den Metadaten, dazu wie oft ein DJ
   gemeldet hat, dass es nicht läuft. Andere Dienste sind möglich, aber nicht befüllt
+- `song_checks`: ob das Video eines Songs läuft oder gesperrt ist
 - `round_secrets`: welcher Song in welcher Runde läuft
 - `used_songs`: welche Songs in diesem Raum schon vorkamen
 - `door`: eine Zeile mit dem verschlüsselten Passwort des Besitzers
@@ -104,6 +107,20 @@ DJ bekommt den Link vorher, über `get_dj_song`.
 
 Jedes Handy darf `close_round` anstoßen. Der Server prüft die Bedingung selbst, und
 ein zweiter Aufruf ändert nichts.
+
+## Pause
+
+- Der Knopf „Pause“ steht im laufenden Spiel auf jedem Gerät. Anhalten und weiterspielen
+  darf jeder im Raum.
+- In der Pause (`rooms.paused_at`) wertet der Server nichts aus und nimmt keine Antworten
+  an. Beim Weiterspielen verschiebt er das Ende der Runde um die Länge der Pause.
+- Die Musik hält an und läuft danach weiter. Lässt das Handy das nicht von selbst zu,
+  erscheint ein Hinweis.
+- Beim DJ und am Musik-Handy bleibt das Video sichtbar, denn YouTube verbietet, etwas
+  darüberzulegen. Alle anderen sehen ein Pausenbild statt ihrer Kiste.
+- Am Tablet ersetzt die Pause das frühere Menü: Dort gibt es auch einen anderen Song, das
+  Musik-Handy und „Tisch schließen“. Ein anderer Song beendet die Pause.
+- Der Host wechselt in der Pause nicht, auch wenn sein Handy einschläft.
 
 ## Spieltisch
 
@@ -154,7 +171,7 @@ ein zweiter Aufruf ändert nichts.
 | Verspäteter Spieler | Kommt ab der nächsten Runde dazu, mit eigener Startkarte |
 | Host weg | Nach Ausbleiben des Lebenszeichens übernimmt der am längsten anwesende Spieler |
 | DJ verlässt die App | Das Video hält an, sein Lebenszeichen fehlt. Während seiner Runde gilt er nicht als weg, auch nicht als Host |
-| Video gesperrt oder gelöscht | Der DJ nimmt einen anderen Song (`replace_song`), abgegebene Antworten der Runde verfallen, der Server zählt das Problem beim Song mit |
+| Video gesperrt oder gelöscht | Die App nimmt von selbst einen anderen Song (`replace_song`), abgegebene Antworten der Runde verfallen. Nach drei Fehlversuchen fragt sie den DJ |
 | DJ kommt nicht zurück | Der Host kann die Runde abbrechen, der nächste Spieler wird DJ |
 | Manipulation | Kein Zugriff auf Tabellen, Auswertung nur auf dem Server |
 | Fremde auf der Seite | Sehen nur die Tür, der Server weist jede Spielfunktion ab |
@@ -217,6 +234,14 @@ der Zeit vor 1960. Die Liste steht nur in der Datenbank (`private.songs`,
   oder Best-of. Kam ein Song zuerst auf einem Album heraus, zählt das Jahr des Albums.
 - Bei jedem Video ist geprüft, dass es existiert und Titel und Interpret stimmen. Ob es
   sich in der App abspielen lässt, zeigt erst das echte Handy.
+- **Gesperrte Videos:** Manche Rechteinhaber erlauben ihre Videos nicht in Deutschland oder
+  nicht auf fremden Seiten. Das merkt nur ein Gerät hier vor Ort. Meldet der Player eine
+  Sperre (100, 101, 150), nimmt die App von selbst einen anderen Song, höchstens dreimal
+  hintereinander. Der Server merkt sich das Video und zieht es nie wieder.
+- **Alle prüfen:** Unter `/besitzer/lieder` spielt das Handy des Besitzers jedes Video kurz
+  und stumm an (`song_check`, `report_song`, `recheck_songs`). Gesperrte bekommen einen
+  zweiten Versuch über www.youtube.com, um zu sehen, ob es an der datensparsamen Adresse
+  liegt (`plain_ok`). Bekommt ein Song ein anderes Video, gilt er wieder als ungeprüft.
 - Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
   Kanal des Künstlers oder seiner Plattenfirma.
 - Beginnt ein Video mit einer langen Filmszene, steht die Startzeit im Link (`&t=40s`).

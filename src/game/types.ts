@@ -17,6 +17,9 @@ export interface RoomInfo {
   target_cards: number | null
   guess_seconds: number
   current_round: number
+  /** Gesetzt: Das Spiel ist seit diesem Zeitpunkt angehalten. */
+  paused_at: string | null
+  paused_by: string | null
   version: number
 }
 

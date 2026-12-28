@@ -1,6 +1,8 @@
 /** Der kleine Teil der YouTube-Player-Schnittstelle, den die App benutzt. */
 export interface YouTubePlayer {
   playVideo: () => void
+  pauseVideo: () => void
+  getPlayerState: () => number
   loadVideoById: (video: { videoId: string; startSeconds: number }) => void
   getCurrentTime: () => number
   getVideoData: () => { title?: string; author?: string }
@@ -33,8 +35,12 @@ declare global {
   }
 }
 
-/** Zustand „spielt“ aus der YouTube-Schnittstelle. */
+/** Zustände „spielt“ und „lädt gerade nach“ aus der YouTube-Schnittstelle. */
 export const PLAYING = 1
+export const BUFFERING = 3
+
+/** Datensparsame Adresse, über die alle Videos im Spiel laufen. */
+export const PLAYER_HOST = 'https://www.youtube-nocookie.com'
 
 let loading: Promise<YouTubeApi> | undefined
 

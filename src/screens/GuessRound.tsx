@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowButton, Button } from '../components/Button'
 import { LeaveButton, QuietButton } from '../components/LeaveButton'
 import { Notice } from '../components/Notice'
+import { PauseButton } from '../components/Pause'
 import { RevealedSong } from '../components/RevealedSong'
 import { Screen } from '../components/Screen'
 import { Standings } from '../components/Standings'
@@ -84,6 +85,7 @@ export function GuessRound({ state, offline, refresh, onLeave, round, secondsLef
     <Screen
       back={false}
       eyebrow={roundLabel(room, round.number)}
+      corner={<PauseButton state={state} busy={busy} run={run} />}
       title={title}
       intro={intro}
       aside={<Countdown seconds={secondsLeft} />}

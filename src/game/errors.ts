@@ -17,6 +17,7 @@ const messages: Record<string, string> = {
   no_music_phone: 'Verbinde zuerst ein Musik-Handy.',
   round_over: 'Die Runde ist schon vorbei.',
   round_not_started: 'Der DJ hat den Song noch nicht geöffnet.',
+  paused: 'Das Spiel ist gerade angehalten.',
   not_guessing: 'In dieser Runde rätst du nicht mit.',
   invalid_position: 'Diese Stelle gibt es in deiner Kiste nicht.',
   no_access: 'Du hast hier keinen Zugang.',

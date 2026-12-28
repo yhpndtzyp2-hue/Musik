@@ -36,7 +36,11 @@ export const api = {
   startGame: (room: string) => call<void>('start_game', { p_room: room }),
   djSong: (room: string) => call<SongLinks>('get_dj_song', { p_room: room }),
   startRound: (room: string, round: number) => call<void>('start_round', { p_room: room, p_round: round }),
-  replaceSong: (room: string, round: number) => call<void>('replace_song', { p_room: room, p_round: round }),
+  /** Mit Fehlernummer und Link merkt sich der Server, dass das Video gesperrt ist. */
+  replaceSong: (room: string, round: number, error: number | null = null, url: string | null = null) =>
+    call<void>('replace_song', { p_room: room, p_round: round, p_error: error, p_url: url }),
+  pause: (room: string) => call<void>('pause_game', { p_room: room }),
+  resume: (room: string) => call<void>('resume_game', { p_room: room }),
   submitAnswer: (room: string, round: number, position: number) =>
     call<boolean>('submit_answer', { p_room: room, p_round: round, p_position: position }),
   closeRound: (room: string) => call<boolean>('close_round', { p_room: room }),

@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react'
-import { loadYouTube, PLAYING, type Video, type YouTubePlayer } from '../audio/youtube'
+import { BUFFERING, loadYouTube, PLAYER_HOST, PLAYING, type Video, type YouTubePlayer } from '../audio/youtube'
 
 interface Props {
   video: Video
+  /** Angehalten: Was gerade spielt, bleibt stehen und läuft danach von selbst weiter. */
+  paused: boolean
   /** Die Musik läuft wirklich, Werbung davor zählt nicht. */
   onPlaying: () => void
-  /** Video gesperrt, gelöscht oder YouTube nicht erreichbar. */
-  onProblem: () => void
+  /** Das Video läuft nicht. Dazu die Fehlernummer des Players, ohne Nummer ist YouTube nicht erreichbar. */
+  onProblem: (error: number | null) => void
   /** Der Browser lässt das Video nicht von selbst starten. */
   onBlocked?: () => void
 }
@@ -16,14 +18,16 @@ interface Props {
  * Ein anderes Video spielt im selben Player weiter: Wurde einmal auf Play getippt, darf es
  * auf dem iPhone meist von selbst starten. Mit neuem `key` entsteht ein neuer Player.
  */
-export function YouTubeVideo({ video, onPlaying, onProblem, onBlocked }: Props) {
+export function YouTubeVideo({ video, paused, onPlaying, onProblem, onBlocked }: Props) {
   const frame = useRef<HTMLDivElement>(null)
   const ready = useRef<YouTubePlayer | null>(null)
   const current = useRef(video)
   const watch = useRef<ReturnType<typeof setInterval>>(undefined)
-  const handlers = useRef({ onPlaying, onProblem, onBlocked })
+  /** Nach der Pause weiterspielen, denn vorher lief Musik. */
+  const goesOn = useRef(false)
+  const latest = useRef({ paused, onPlaying, onProblem, onBlocked })
   useEffect(() => {
-    handlers.current = { onPlaying, onProblem, onBlocked }
+    latest.current = { paused, onPlaying, onProblem, onBlocked }
   })
 
   useEffect(() => {
@@ -38,7 +42,7 @@ export function YouTubeVideo({ video, onPlaying, onProblem, onBlocked }: Props) 
       .then((api) => {
         if (stopped) return
         player = new api.Player(slot, {
-          host: 'https://www.youtube-nocookie.com',
+          host: PLAYER_HOST,
           videoId: first.id,
           width: '100%',
           height: '100%',
@@ -51,19 +55,24 @@ export function YouTubeVideo({ video, onPlaying, onProblem, onBlocked }: Props) 
             onStateChange: ({ data, target }) => {
               clearInterval(watch.current)
               if (data !== PLAYING) return
+              if (latest.current.paused) {
+                goesOn.current = true
+                target.pauseVideo()
+                return
+              }
               watch.current = setInterval(() => {
                 if (target.getCurrentTime() <= current.current.start + 0.2) return
                 clearInterval(watch.current)
-                handlers.current.onPlaying()
+                latest.current.onPlaying()
               }, 200)
             },
-            onAutoplayBlocked: () => handlers.current.onBlocked?.(),
-            onError: () => handlers.current.onProblem(),
+            onAutoplayBlocked: () => latest.current.onBlocked?.(),
+            onError: ({ data }) => latest.current.onProblem(data),
           },
         })
       })
       .catch(() => {
-        if (!stopped) handlers.current.onProblem()
+        if (!stopped) latest.current.onProblem(null)
       })
 
     const container = frame.current!
@@ -83,6 +92,18 @@ export function YouTubeVideo({ video, onPlaying, onProblem, onBlocked }: Props) 
     clearInterval(watch.current)
     if (ready.current) play(ready.current, current.current)
   }, [id, start])
+
+  useEffect(() => {
+    const player = ready.current
+    if (!player) return
+    if (paused) {
+      goesOn.current ||= [PLAYING, BUFFERING].includes(player.getPlayerState())
+      player.pauseVideo()
+    } else if (goesOn.current) {
+      goesOn.current = false
+      player.playVideo()
+    }
+  }, [paused])
 
   return <div ref={frame} className="aspect-video min-h-[200px] w-full bg-vinyl [&>iframe]:block [&>iframe]:size-full" />
 }

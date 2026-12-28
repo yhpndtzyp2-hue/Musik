@@ -11,6 +11,7 @@ import { NotFound } from '../screens/NotFound'
 import { Owner } from '../screens/Owner'
 import { PlayerTest } from '../screens/PlayerTest'
 import { Room } from '../screens/Room'
+import { SongCheck } from '../screens/SongCheck'
 import { appName } from './name'
 import { paths, roomPath, usePath } from './router'
 
@@ -30,8 +31,9 @@ const screens: Record<string, Destination> = {
 }
 
 /** Ohne Zugang führt jeder Weg zur Tür. Nur der Besitzer kann sich auch dann anmelden. */
-function destination(path: string, isInside: boolean): Destination {
+function destination(path: string, isInside: boolean, isOwner: boolean): Destination {
   if (path === paths.owner) return { title: 'Zugänge', view: Owner }
+  if (path === paths.songs && isOwner) return { title: 'Lieder prüfen', view: SongCheck }
   if (!isInside) return { title: appName, view: Door }
   if (path.startsWith(roomPath(''))) return { title: 'Raum', view: Room }
   return screens[path] ?? { title: 'Seite nicht gefunden', view: NotFound }
@@ -41,7 +43,7 @@ export function App() {
   const path = usePath()
   const { access } = useAccess()
   useAccessWatch()
-  const { title, view: View } = destination(path, access?.status === 'allowed')
+  const { title, view: View } = destination(path, access?.status === 'allowed', access?.owner ?? false)
 
   useEffect(() => {
     document.title = title === appName ? appName : `${title} – ${appName}`

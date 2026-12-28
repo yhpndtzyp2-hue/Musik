@@ -64,6 +64,9 @@ export function HowTo() {
         <li>Je nach Einstellung gewinnt, wer nach der letzten Runde die meisten Platten hat oder wer zuerst zehn hat.</li>
       </ol>
       <p className="mt-4 text-[17px] leading-6">
+        <b>Kurz unterbrechen?</b> Tippe auf Pause. Musik und Zeit bleiben für alle stehen, bis jemand weiterspielt.
+      </p>
+      <p className="mt-4 text-[17px] leading-6">
         Am <b>Spieltisch</b> liegt ein Tablet in der Mitte und ein Handy spielt die Musik. Dort sortiert immer nur ein, wer dran ist: links alt, rechts neu.
       </p>
 

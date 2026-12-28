@@ -1,3 +1,4 @@
+import { PauseScreen } from '../components/Pause'
 import { useWakeLock } from '../lib/useWakeLock'
 import { useRoundClock } from '../game/useRoundClock'
 import { DjRound } from './DjRound'
@@ -13,9 +14,15 @@ export function Game(props: RoomViewProps) {
   useWakeLock()
 
   if (room.status === 'finished' || !round) return <GameOver {...props} />
-  return round.dj_id === me ? (
-    <DjRound key={round.number} {...props} round={round} secondsLeft={secondsLeft} />
-  ) : (
-    <GuessRound key={round.number} {...props} round={round} secondsLeft={secondsLeft} />
+  // Beim DJ bleibt das Video auch in der Pause frei sichtbar, so verlangt es YouTube.
+  if (round.dj_id === me) return <DjRound key={round.number} {...props} round={round} secondsLeft={secondsLeft} />
+  const isPaused = room.paused_at !== null
+  return (
+    <>
+      <div inert={isPaused}>
+        <GuessRound key={round.number} {...props} round={round} secondsLeft={secondsLeft} />
+      </div>
+      {isPaused && <PauseScreen state={state} refresh={refresh} secondsLeft={secondsLeft} />}
+    </>
   )
 }

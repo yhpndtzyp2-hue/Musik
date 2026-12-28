@@ -229,3 +229,29 @@ describe('Geräte am Tisch', () => {
     await expect(server.player('anon').call('join_table', code)).rejects.toThrow('permission denied')
   })
 })
+
+describe('Pause am Tisch', () => {
+  beforeEach(async () => {
+    await openTable()
+    await phone.call('join_table', code)
+    await start()
+  })
+
+  it('geht am Tablet und am Musik-Handy', async () => {
+    await phone.call('start_round', room, 1)
+    await phone.call('pause_game', room)
+    expect((await state()).room.paused_at).not.toBeNull()
+    await expect(tablet.call('submit_answer', room, 1, 0)).rejects.toThrow('paused')
+    await tablet.call('resume_game', room)
+    expect(await tablet.call('submit_answer', room, 1, 0)).toBe(true)
+  })
+
+  it('geht erst mit Musik-Handy wieder weiter', async () => {
+    await tablet.call('pause_game', room)
+    await phone.call('leave_room', room)
+    await expect(tablet.call('resume_game', room)).rejects.toThrow('no_music_phone')
+    await phone.call('join_table', code)
+    await tablet.call('resume_game', room)
+    expect((await state()).room.paused_at).toBeNull()
+  })
+})

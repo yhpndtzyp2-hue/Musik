@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { RequestBar } from '../access/RequestBar'
-import { Button } from '../components/Button'
 import { LeaveButton, QuietButton } from '../components/LeaveButton'
+import { frozenTime, PauseIcon, ResumeButton } from '../components/Pause'
 import { api } from '../game/api'
 import type { RoundInfo } from '../game/types'
 import { useAction } from '../game/useAction'
@@ -18,14 +18,13 @@ export function TableGame({ state, offline, clockOffset, refresh, onLeave, round
   const { room, players, timelines } = state
   const { busy, error, run } = useAction(refresh)
   const secondsLeft = useRoundClock(state, clockOffset, refresh)
-  const [menuOpen, setMenuOpen] = useState(false)
 
   const seated = players.filter((player) => player.seat !== null)
   const active = Math.max(0, seated.findIndex((player) => player.id === round.turn_id))
   const next = (active + 1) % seated.length
   const isClosed = round.status === 'closed'
   const phone = players.find((player) => player.id === room.music_user)
-  const showMenu = menuOpen || !phone
+  const isPaused = room.paused_at !== null
 
   const problem = error ?? (offline ? 'Keine Verbindung, wir versuchen es weiter' : !isClosed && phone && !phone.online ? 'Das Musik-Handy antwortet nicht' : null)
 
@@ -44,12 +43,17 @@ export function TableGame({ state, offline, clockOffset, refresh, onLeave, round
             />
             <button
               type="button"
-              aria-label="Menü"
-              onClick={() => setMenuOpen(true)}
-              style={{ left: layout.center.x + layout.center.width / 2 - 76, top: layout.center.y - layout.center.height / 2 + 16 }}
-              className="absolute flex size-15 items-center justify-center rounded-knopf bg-kiste-dunkel active:brightness-125"
+              aria-label="Pause"
+              disabled={busy}
+              onClick={() => void run(() => api.pause(room.id))}
+              style={{
+                left: layout.center.x + layout.center.width / 2 - 76,
+                top: layout.center.y - layout.center.height / 2 + 16,
+                transform: `rotate(${mine.rotation}deg)`,
+              }}
+              className="absolute flex size-15 items-center justify-center rounded-knopf bg-kiste-dunkel text-white active:brightness-125"
             >
-              <svg aria-hidden="true" width="30" height="30" viewBox="0 0 30 30" stroke="#fff" strokeWidth="4"><path d="M3 7h24M3 15h24M3 23h24" /></svg>
+              <PauseIcon size={30} />
             </button>
 
             {seated.map((player, index) => {
@@ -70,7 +74,7 @@ export function TableGame({ state, offline, clockOffset, refresh, onLeave, round
                       next={seated[next]!}
                       secondsLeft={secondsLeft}
                       problem={problem}
-                      busy={busy}
+                      busy={busy || isPaused}
                       onPlace={(position) => void run(() => api.submitAnswer(room.id, round.number, position))}
                       onContinue={() => void run(() => api.nextRound(room.id, round.number))}
                     />
@@ -81,27 +85,25 @@ export function TableGame({ state, offline, clockOffset, refresh, onLeave, round
               )
             })}
 
-            {showMenu && (
+            {(isPaused || !phone) && (
               <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#101d66]/95">
-                <div role="dialog" aria-label="Menü" className="w-[460px] space-y-3" style={{ transform: `rotate(${mine.rotation}deg)` }}>
-                  <h2 className="text-[34px] leading-10 font-extrabold">{phone ? 'Menü' : 'Das Musik-Handy ist weg'}</h2>
-                  <RequestBar className="rounded-knopf px-4 py-3" />
-                  <MusicPhoneCard state={state} />
+                <div role="dialog" aria-label={phone ? 'Pause' : 'Musik-Handy fehlt'} className="w-[460px] space-y-3" style={{ transform: `rotate(${mine.rotation}deg)` }}>
+                  <h2 className="text-[34px] leading-10 font-extrabold">{phone ? 'Pause' : 'Das Musik-Handy ist weg'}</h2>
+                  {error && <p role="alert" className="text-lg font-semibold text-fehler">{error}</p>}
                   {phone && (
                     <>
-                      <Button className="w-full" onClick={() => setMenuOpen(false)}>Weiterspielen</Button>
-                      {!isClosed && (
-                        <QuietButton
-                          disabled={busy}
-                          onClick={() => {
-                            setMenuOpen(false)
-                            void run(() => api.skipRound(room.id, round.number))
-                          }}
-                        >
-                          Anderen Song nehmen
-                        </QuietButton>
-                      )}
+                      <p className="text-lg leading-6 text-kiste-hell">
+                        {secondsLeft === null ? 'Das Spiel steht, bis ihr weiterspielt.' : frozenTime(secondsLeft)}
+                      </p>
+                      <ResumeButton state={state} busy={busy} run={run} />
                     </>
+                  )}
+                  <RequestBar className="rounded-knopf px-4 py-3" />
+                  <MusicPhoneCard state={state} />
+                  {phone && !isClosed && (
+                    <QuietButton disabled={busy} onClick={() => void run(() => api.skipRound(room.id, round.number))}>
+                      Anderen Song nehmen
+                    </QuietButton>
                   )}
                   <LeaveButton label="Tisch schließen" confirm="Wirklich schließen? Das Spiel ist dann weg." disabled={busy} onLeave={() => void run(onLeave)} />
                 </div>
