@@ -21,6 +21,7 @@ noch.
   zuerst eine Reihe aus zehn Karten hat (Zahl einstellbar, die Startkarte zählt mit).
 - **Gleiches Jahr:** Hat ein Song dasselbe Jahr wie eine liegende Karte, zählen beide
   Seiten der Karte als richtig.
+- **Zugang:** Die Seite ist privat. Rein kommt nur, wen der Besitzer einzeln erlaubt.
 - **Aussehen:** Richtung „Plattenkiste“, siehe Abschnitt Gestaltung.
 - **Name:** GROOVIQ. Die beiden O im Schriftzug sind Schallplatten.
 
@@ -59,6 +60,9 @@ keine Tabelle Zugriff, auch nicht lesend. Sie rufen nur diese Funktionen auf:
 | `heartbeat` | „ich bin noch da“, beendet nebenbei abgelaufene Runden |
 | `server_time` | Serverzeit, damit die Ratezeit auf allen Handys gleich läuft |
 
+Dazu kommen `create_table`, `join_table` und `start_table` für den Spieltisch,
+`replace_song` für einen anderen Song und die Funktionen aus dem Abschnitt Zugang.
+
 Bei jeder Änderung schickt der Server eine kurze Live-Nachricht an den Raum, und die
 Handys laden den Raumstand neu. Nur Mitspieler dürfen den Kanal ihres Raums hören,
 senden darf kein Handy.
@@ -79,6 +83,9 @@ Alle Tabellen liegen im Schema `private`, das von außen nicht erreichbar ist.
   gemeldet hat, dass es nicht läuft. Andere Dienste sind möglich, aber nicht befüllt
 - `round_secrets`: welcher Song in welcher Runde läuft
 - `used_songs`: welche Songs in diesem Raum schon vorkamen
+- `door`: eine Zeile mit dem verschlüsselten Passwort des Besitzers
+- `access`: ein Eintrag je Gerät mit Name, Stand (wartet, erlaubt, abgelehnt) und letztem Besuch
+- `wrong_passwords`: Fehlversuche der letzten Stunde
 
 `round_secrets` ist eine eigene Tabelle, damit der Song nie versehentlich mit der Runde
 ausgeliefert wird. Titel und Jahr werden erst nach `close_round` ausgeliefert. Nur der
@@ -115,6 +122,26 @@ ein zweiter Aufruf ändert nichts.
   Tippen auf Play sollten die nächsten Songs dort von selbst starten. Auf einem echten
   iPhone ist das noch nicht geprüft. Klappt es nicht, erscheint ein Hinweis.
 
+## Zugang
+
+- Solange kein Passwort festgelegt ist, steht die Seite allen offen. Danach sehen Fremde
+  nur die Tür (`src/screens/Door.tsx`).
+- Wer rein will, gibt seinen Namen ein (`request_access`). Der Besitzer sieht die Anfrage
+  auf jeder Seite der App und entscheidet (`decide_access`). Die Seite des Gastes geht
+  danach von selbst weiter, auch ein eingescannter QR-Code bleibt gültig.
+- Gäste brauchen kein Passwort. Nur der Besitzer hat eines und meldet sich damit unter
+  `/besitzer` auf jedem seiner Geräte einmal an (`become_owner`).
+- Entscheidend ist der Server: Jede Spielfunktion fragt über `private.me()`, wer sie
+  aufruft, und weist Geräte ohne Zugang ab. Ein Test prüft das für alle Funktionen, auch
+  für künftige. Die Tür in der App ist nur die Anzeige dazu.
+- Wird jemand gesperrt, fliegt er auch aus seinem Raum.
+- Der Zugang gilt je Gerät und Browser. Safari löscht Gespeichertes nach sieben Tagen ohne
+  Besuch, dann muss man neu anfragen. Vom Home-Bildschirm aus passiert das nicht.
+- Nach 10 falschen Passwörtern ist ein Gerät eine Stunde gesperrt, bei 100 insgesamt alle.
+- Anfragen verfallen nach 7 Tagen, unbenutzte Zugänge nach 90 Tagen.
+- Erste Einrichtung oder Passwort vergessen: In der Datenbank liefert
+  `select private.new_setup_code();` einen Einmal-Code für `/besitzer`, drei Tage gültig.
+
 ## Schwierige Fälle
 
 | Fall | Lösung |
@@ -129,6 +156,7 @@ ein zweiter Aufruf ändert nichts.
 | Video gesperrt oder gelöscht | Der DJ nimmt einen anderen Song (`replace_song`), abgegebene Antworten der Runde verfallen, der Server zählt das Problem beim Song mit |
 | DJ kommt nicht zurück | Der Host kann die Runde abbrechen, der nächste Spieler wird DJ |
 | Manipulation | Kein Zugriff auf Tabellen, Auswertung nur auf dem Server |
+| Fremde auf der Seite | Sehen nur die Tür, der Server weist jede Spielfunktion ab |
 
 ## Besonderheiten am iPhone
 
@@ -216,13 +244,14 @@ unten neu.
 
 ```
 src/
+  access/       Zugang: Anfragen, Übersicht und Passwort des Besitzers
   app/          Start, Navigation
   screens/      Startseite, Beitritt, Lobby, Runde, Auswertung, Ergebnis
   components/   Karten, Zeitleiste, Knöpfe
   game/         Zustand, Serverzeit, Realtime
   audio/        YouTube-Player
   table/        Spieltisch: Aufbau, Plätze, Tischansicht
-  lib/          Supabase-Zugang
+  lib/          Verbindung zu Supabase
 supabase/
   migrations/   Tabellen, Zugriffsregeln, Funktionen
 tests/          Spielregeln und Abläufe

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { RequestBar } from '../access/RequestBar'
 import { Button } from '../components/Button'
 import { EndingPicker } from '../components/EndingPicker'
 import { LeaveButton } from '../components/LeaveButton'
@@ -52,6 +53,7 @@ export function TableSetup({ state, offline, refresh, onLeave }: RoomViewProps) 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-2">
       <main className="mx-auto flex w-full max-w-xl flex-col gap-6 px-[22px] pt-[calc(env(safe-area-inset-top)+1.75rem)] pb-[calc(env(safe-area-inset-bottom)+1.75rem)] lg:px-10">
+        <RequestBar className="rounded-knopf px-4 py-3" />
         <h1 className="schrift-breit text-[clamp(40px,5vw,54px)] leading-none">Spieltisch</h1>
 
         <fieldset className="min-w-0">

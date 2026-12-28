@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { RequestBar } from '../access/RequestBar'
 import { Button } from '../components/Button'
 import { LeaveButton, QuietButton } from '../components/LeaveButton'
 import { api } from '../game/api'
@@ -84,6 +85,7 @@ export function TableGame({ state, offline, clockOffset, refresh, onLeave, round
               <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#101d66]/95">
                 <div role="dialog" aria-label="Menü" className="w-[460px] space-y-3" style={{ transform: `rotate(${mine.rotation}deg)` }}>
                   <h2 className="text-[34px] leading-10 font-extrabold">{phone ? 'Menü' : 'Das Musik-Handy ist weg'}</h2>
+                  <RequestBar className="rounded-knopf px-4 py-3" />
                   <MusicPhoneCard state={state} />
                   {phone && (
                     <>

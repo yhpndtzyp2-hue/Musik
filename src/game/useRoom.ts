@@ -50,7 +50,8 @@ export function useRoom(roomId: string): RoomConnection {
     } catch (reason) {
       const error = toGameError(reason)
       if (error.key === 'room_not_found' || error.key === 'not_a_member') setGone(error)
-      else setOffline(true)
+      // Ohne Zugang zeigt die App gleich die Tür.
+      else if (error.key !== 'no_access') setOffline(true)
       return false
     }
   }, [roomId])

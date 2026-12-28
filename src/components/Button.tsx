@@ -10,6 +10,17 @@ export function Button({ className = '', type = 'button', ...rest }: ButtonHTMLA
   )
 }
 
+/** Für Zeilen in einer Liste. Die Farben kommen von außen. */
+export function SmallButton({ className = '', type = 'button', ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      type={type}
+      className={`min-h-11 flex-none rounded-knopf px-3.5 font-extrabold active:translate-y-px disabled:opacity-60 ${className}`}
+      {...rest}
+    />
+  )
+}
+
 export function ArrowButton({
   direction,
   ...rest

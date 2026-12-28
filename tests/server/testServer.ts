@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
+import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'
 
-/** Nachbau der Teile, die Supabase mitbringt: Rollen, Anmeldung, Live-Nachrichten. */
+/** Nachbau der Teile, die Supabase mitbringt: Rollen, Anmeldung, Live-Nachrichten, Verschlüsselung. */
 const supabaseStub = `
   create role anon;
   create role authenticated;
@@ -10,6 +11,8 @@ const supabaseStub = `
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   grant usage on schema auth to anon, authenticated;
+  create schema extensions;
+  create extension pgcrypto schema extensions;
   create schema realtime;
   create table realtime.messages (id bigserial primary key, topic text, extension text, event text, payload jsonb, private boolean);
   alter table realtime.messages enable row level security;
@@ -37,7 +40,7 @@ let open: PGlite | undefined
 
 /** Eingerichtete Datenbank als Vorlage, damit nicht jeder Test alles neu aufbaut. */
 async function buildTemplate() {
-  const db = new PGlite()
+  const db = new PGlite({ extensions: { pgcrypto } })
   await db.exec(supabaseStub)
   for (const file of readdirSync(migrations).sort()) {
     await db.exec(readFileSync(join(migrations, file), 'utf8'))
@@ -61,10 +64,11 @@ export async function createServer(songYears: number[]) {
 
   let count = 0
   let queue: Promise<unknown> = Promise.resolve()
-  /** Führt etwas so aus, wie es ein angemeldetes Handy darf. Nacheinander, es gibt nur eine Leitung. */
+  /** Führt etwas so aus, wie es ein Handy darf. Nacheinander, es gibt nur eine Leitung. */
   const as = <T>(role: string, id: string, run: () => Promise<T>): Promise<T> => {
     const result = queue.then(async () => {
-      await db.exec(`set role ${role}; select set_config('request.jwt.claim.sub', '${id}', false);`)
+      // Ohne Anmeldung („anon“) weiß der Server nicht, wer anfragt.
+      await db.exec(`set role ${role}; select set_config('request.jwt.claim.sub', '${role === 'anon' ? '' : id}', false);`)
       try {
         return await run()
       } finally {

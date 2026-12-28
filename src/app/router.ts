@@ -8,6 +8,7 @@ export const paths = {
   join: '/beitreten',
   music: '/musik',
   howTo: '/anleitung',
+  owner: '/besitzer',
   linkTest: '/link-test',
   playerTest: '/player-test',
 } as const

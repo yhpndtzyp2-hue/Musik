@@ -47,6 +47,8 @@
 - [x] Zweites Spielende: Wer zuerst zehn Karten hat, gewinnt
 - [x] Spieltisch fürs Tablet mit eigenem Musik-Handy (mit simulierten Geräten getestet)
 - [x] Spieltisch: Datenbank erweitert und vom Besitzer für die Live-Seite freigegeben (28.12.2026)
+- [x] Private Seite: Zugang nur mit Erlaubnis des Besitzers (mit simulierten Geräten getestet)
+- [ ] Private Seite: vom Besitzer für die Live-Seite freigegeben und Passwort festgelegt
 - [ ] Ganzes Spiel mit echten Handys gespielt
 - [ ] Spieltisch mit echtem Tablet gespielt
 - [ ] Gleichstand und Rundenzahl entschieden

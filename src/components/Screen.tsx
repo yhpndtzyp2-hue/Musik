@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { RequestBar } from '../access/RequestBar'
 import { Link } from '../app/Link'
 import { paths } from '../app/router'
 
@@ -20,6 +21,7 @@ interface Props {
 export function Screen({ title, eyebrow, aside, back = true, intro, children, actions }: Props) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
+      <RequestBar />
       <header className="px-[22px] pt-[calc(env(safe-area-inset-top)+0.75rem)]">
         {back && (
           <Link

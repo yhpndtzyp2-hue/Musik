@@ -19,6 +19,12 @@ const messages: Record<string, string> = {
   round_not_started: 'Der DJ hat den Song noch nicht geöffnet.',
   not_guessing: 'In dieser Runde rätst du nicht mit.',
   invalid_position: 'Diese Stelle gibt es in deiner Kiste nicht.',
+  no_access: 'Du hast hier keinen Zugang.',
+  owner_only: 'Das darf nur der Besitzer.',
+  bad_password: 'Nimm ein Passwort mit 8 bis 72 Zeichen.',
+  no_password_yet: 'Es ist noch kein Passwort festgelegt.',
+  too_many_tries: 'Zu viele falsche Versuche. Probier es in einer Stunde noch mal.',
+  too_many_requests: 'Gerade warten schon sehr viele auf Zugang. Probier es später noch mal.',
   over_request_rate_limit: 'Aus eurem WLAN haben sich gerade sehr viele neu angemeldet. Nimm mobile Daten oder warte kurz.',
   anonymous_provider_disabled: 'Die Anmeldung ist auf dem Server noch ausgeschaltet.',
 }

@@ -1,8 +1,8 @@
 import { useState } from 'react'
+import { useAccess } from '../access/useAccess'
 import { Link } from '../app/Link'
 import { paths, roomPath } from '../app/router'
-import { Vinyl } from '../components/Vinyl'
-import { Wordmark } from '../components/Wordmark'
+import { Cover } from '../components/Cover'
 import { loadRoom } from '../lib/savedRoom'
 
 const sleeves = [
@@ -13,30 +13,21 @@ const sleeves = [
 
 export function Home() {
   const [lastRoom] = useState(loadRoom)
+  const { access } = useAccess()
+  const waiting = access?.waiting ?? []
 
   return (
-    <div className="mx-auto flex h-dvh min-h-[560px] max-w-md flex-col overflow-hidden">
-      <header className="relative z-10 px-[22px] pt-[calc(env(safe-area-inset-top)+2.5rem)]">
-        <h1>
-          <Wordmark className="-ml-1 text-[min(66px,17vw)]" />
-        </h1>
-        <p className="mt-3 max-w-64 text-lg leading-6 font-medium text-kiste-hell">
-          Hört einen Song und sortiert ihn ins richtige Jahr.
-        </p>
-      </header>
-
-      <div aria-hidden="true" className="relative min-h-0 flex-1 [container-type:size]">
-        <Vinyl label="#FF8A3D" className="absolute -right-10 bottom-0 w-[min(330px,145cqh)] translate-y-[38%]" />
-      </div>
-
-      <nav aria-label="Hauptmenü" className="relative">
+    <Cover text="Hört einen Song und sortiert ihn ins richtige Jahr.">
+      <nav aria-label="Hauptmenü">
+        {access?.owner && (
+          <SmallSleeve to={paths.owner} look="mx-[26px] bg-[#8FD6E8] text-[#06303B]">
+            {waiting.length === 0 ? 'Zugänge' : waiting.length === 1 ? `${waiting[0]!.name} möchte rein` : `${waiting.length} möchten rein`}
+          </SmallSleeve>
+        )}
         {lastRoom && (
-          <Link
-            to={roomPath(lastRoom.code)}
-            className="mx-5 block rounded-t-huelle bg-papier px-5 pt-3 pb-4 text-papier-tinte shadow-huelle active:brightness-95"
-          >
-            <span className="block text-xl leading-7 font-extrabold">Zurück in Raum {lastRoom.code}</span>
-          </Link>
+          <SmallSleeve to={roomPath(lastRoom.code)} look="mx-5 bg-papier text-papier-tinte">
+            Zurück in Raum {lastRoom.code}
+          </SmallSleeve>
         )}
         {sleeves.map(({ to, title, text, look }) => (
           <Link
@@ -49,6 +40,15 @@ export function Home() {
           </Link>
         ))}
       </nav>
-    </div>
+    </Cover>
+  )
+}
+
+/** Schmale Hülle hinter dem Stapel, nur mit einer Zeile. */
+function SmallSleeve({ to, look, children }: { to: string; look: string; children: React.ReactNode }) {
+  return (
+    <Link to={to} className={`block truncate rounded-t-huelle px-5 pt-3 pb-4 text-xl leading-7 font-extrabold shadow-huelle active:brightness-95 ${look}`}>
+      {children}
+    </Link>
   )
 }

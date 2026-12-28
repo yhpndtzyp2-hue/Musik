@@ -1,5 +1,4 @@
-import { ensureSignedIn, supabase } from '../lib/supabase'
-import { toGameError } from './errors'
+import { call } from '../lib/rpc'
 import type { MusicMode, RoomState, Settings } from './types'
 
 /** Links zum Song der Runde. Nur der DJ bekommt sie. */
@@ -13,21 +12,10 @@ interface Entry {
   code: string
 }
 
-async function call<T>(fn: string, args: Record<string, unknown>): Promise<T> {
-  try {
-    await ensureSignedIn()
-    const { data, error } = await supabase.rpc(fn, args)
-    if (error) throw error
-    return data as T
-  } catch (error) {
-    throw toGameError(error)
-  }
-}
-
 export const api = {
   createRoom: (name: string, musicMode: MusicMode) =>
     call<Entry>('create_room', { p_name: name, p_music_mode: musicMode }),
-  createTable: () => call<Entry>('create_table', {}),
+  createTable: () => call<Entry>('create_table'),
   joinTable: (code: string) => call<Entry>('join_table', { p_code: code }),
   startTable: (room: string, names: string[], { rounds, seconds, target }: Pick<Settings, 'rounds' | 'seconds' | 'target'>) =>
     call<void>('start_table', { p_room: room, p_names: names, p_rounds: rounds, p_seconds: seconds, p_target: target }),
