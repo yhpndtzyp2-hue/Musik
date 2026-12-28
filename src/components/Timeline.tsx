@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from 'react'
+import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 import { describePosition, sleeveColor, type SongCard } from '../game/timeline'
 import { scrollBehavior } from '../lib/motion'
 import { Vinyl } from './Vinyl'
@@ -13,7 +13,7 @@ interface Props {
   cards: readonly SongCard[]
   /** Lücke, in der die eigene Platte gerade steckt. Ohne Angabe zeigt die Kiste nur die Karten. */
   position?: number
-  onMove?: (position: number) => void
+  onMove?: ((position: number) => void) | undefined
 }
 
 /** Plattenkiste: alte Songs hinten, neue vorne, die eigene Platte dazwischen. */
@@ -39,6 +39,14 @@ export function Timeline({ cards, position, onMove }: Props) {
     if (!onMove) return
     const { top } = event.currentTarget.getBoundingClientRect()
     onMove(event.clientY - top < ROW / 2 ? index : index + 1)
+  }
+
+  /** Die eigene Platte lässt sich auch ziehen und rastet in der nächsten Lücke ein. */
+  const drag = (event: PointerEvent<HTMLLIElement>) => {
+    if (!onMove || !list.current || !event.currentTarget.hasPointerCapture(event.pointerId)) return
+    const fromTop = event.clientY - list.current.getBoundingClientRect().top - GAP / 2
+    const next = Math.min(cards.length, Math.max(0, Math.round(fromTop / ROW)))
+    if (next !== position) onMove(next)
   }
 
   const slide = 'absolute inset-x-0 top-0 transition-transform duration-300 ease-out motion-reduce:transition-none'
@@ -77,7 +85,9 @@ export function Timeline({ cards, position, onMove }: Props) {
       })}
       {isPlacing && (
         <li
-          className={`${slide} px-3`}
+          onPointerDown={(event) => onMove && event.currentTarget.setPointerCapture(event.pointerId)}
+          onPointerMove={drag}
+          className={`${slide} px-3 ${onMove ? 'cursor-grab touch-none select-none' : ''}`}
           style={{ transform: `translateY(${position * ROW + 5}px)`, zIndex: position * 2, height: GAP }}
         >
           <div className="relative h-full overflow-hidden rounded-t-huelle bg-papier text-papier-tinte shadow-huelle">

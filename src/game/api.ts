@@ -2,6 +2,12 @@ import { ensureSignedIn, supabase } from '../lib/supabase'
 import { toGameError } from './errors'
 import type { MusicMode, RoomState, Settings } from './types'
 
+/** Links zum Song der Runde. Nur der DJ bekommt sie. */
+export interface SongLinks {
+  youtube?: string
+  spotify?: string
+}
+
 interface Entry {
   room_id: string
   code: string
@@ -35,4 +41,12 @@ export const api = {
       p_music_user: musicUser,
     }),
   startGame: (room: string) => call<void>('start_game', { p_room: room }),
+  djSong: (room: string) => call<SongLinks>('get_dj_song', { p_room: room }),
+  startRound: (room: string, round: number) => call<void>('start_round', { p_room: room, p_round: round }),
+  replaceSong: (room: string, round: number) => call<void>('replace_song', { p_room: room, p_round: round }),
+  submitAnswer: (room: string, round: number, position: number) =>
+    call<boolean>('submit_answer', { p_room: room, p_round: round, p_position: position }),
+  closeRound: (room: string) => call<boolean>('close_round', { p_room: room }),
+  nextRound: (room: string, round: number) => call<void>('next_round', { p_room: room, p_round: round }),
+  skipRound: (room: string, round: number) => call<void>('skip_round', { p_room: room, p_round: round }),
 }

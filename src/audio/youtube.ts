@@ -1,0 +1,66 @@
+/** Der kleine Teil der YouTube-Player-Schnittstelle, den die App benutzt. */
+export interface YouTubePlayer {
+  playVideo: () => void
+  getCurrentTime: () => number
+  getVideoData: () => { title?: string; author?: string }
+  destroy: () => void
+}
+
+interface PlayerOptions {
+  host: string
+  videoId: string
+  width: string
+  height: string
+  playerVars: Record<string, string | number>
+  events: {
+    onReady?: (event: { target: YouTubePlayer }) => void
+    onStateChange?: (event: { data: number; target: YouTubePlayer }) => void
+    onError?: (event: { data: number }) => void
+  }
+}
+
+interface YouTubeApi {
+  Player: new (element: HTMLElement, options: PlayerOptions) => YouTubePlayer
+}
+
+declare global {
+  interface Window {
+    YT?: YouTubeApi
+    onYouTubeIframeAPIReady?: () => void
+  }
+}
+
+/** Zustand „spielt“ aus der YouTube-Schnittstelle. */
+export const PLAYING = 1
+
+let loading: Promise<YouTubeApi> | undefined
+
+/** Lädt den Player erst, wenn ihn jemand wirklich braucht. */
+export function loadYouTube(): Promise<YouTubeApi> {
+  loading ??= new Promise<YouTubeApi>((resolve, reject) => {
+    if (window.YT?.Player) {
+      resolve(window.YT)
+      return
+    }
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT!)
+    const script = document.createElement('script')
+    script.src = 'https://www.youtube.com/iframe_api'
+    script.onerror = () => {
+      loading = undefined
+      script.remove()
+      reject(new Error('YouTube nicht erreichbar'))
+    }
+    document.head.append(script)
+  })
+  return loading
+}
+
+export interface Video {
+  id: string
+  start: number
+}
+
+export function parseVideo(url: string): Video | null {
+  const match = /^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})(?:&t=(\d+)s)?$/.exec(url)
+  return match ? { id: match[1]!, start: Number(match[2] ?? 0) } : null
+}

@@ -58,7 +58,7 @@ export function HowTo() {
       }
     >
       <ol className="list-decimal space-y-2 pl-6 text-[17px] leading-6 marker:font-extrabold">
-        <li>Der DJ spielt einen Song ab. Titel und Jahr sieht nur er.</li>
+        <li>Der DJ spielt einen Song ab. Den Titel sieht nur er.</li>
         <li>Alle anderen stecken den Song in ihre Kiste: oben alt, unten neu.</li>
         <li>Stimmt die Stelle, behältst du die Platte. Sonst ist sie weg.</li>
         <li>Nach der letzten Runde gewinnt, wer die meisten Platten hat.</li>
@@ -69,7 +69,7 @@ export function HowTo() {
         <p role="status" className="mt-1 mb-4 text-kiste-hell">
           {checked
             ? `„${practice.title}“ ist von ${practice.year}. ${correct ? 'Du behältst die Platte.' : 'Hier siehst du, wo die Platte hingehört.'}`
-            : `Stell dir vor, du hörst „${practice.title}“ von ${practice.artist}. Tippe auf eine Stelle oder nimm die Pfeile.`}
+            : `Stell dir vor, du hörst „${practice.title}“ von ${practice.artist}. Zieh die Platte, tippe auf eine Stelle oder nimm die Pfeile.`}
         </p>
         <div className="-mx-1">
           {checked ? <Timeline cards={sorted} /> : <Timeline cards={cards} position={position} onMove={setPosition} />}

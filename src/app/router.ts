@@ -8,6 +8,7 @@ export const paths = {
   join: '/beitreten',
   howTo: '/anleitung',
   linkTest: '/link-test',
+  playerTest: '/player-test',
 } as const
 
 const listeners = new Set<() => void>()

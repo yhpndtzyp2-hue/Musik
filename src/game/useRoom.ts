@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ensureSignedIn, supabase } from '../lib/supabase'
 import { api } from './api'
 import { toGameError, type GameError } from './errors'
@@ -14,6 +14,8 @@ export interface RoomConnection {
   offline: boolean
   /** Raum gelöscht oder nicht mehr dabei. */
   gone: GameError | null
+  /** Unterschied zwischen der Uhr des Servers und der des Handys in Millisekunden. */
+  clockOffset: number
   refresh: () => Promise<boolean>
 }
 
@@ -25,11 +27,20 @@ export function useRoom(roomId: string): RoomConnection {
   const [state, setState] = useState<RoomState | null>(null)
   const [offline, setOffline] = useState(false)
   const [gone, setGone] = useState<GameError | null>(null)
+  const [clockOffset, setClockOffset] = useState(0)
+  const bestTrip = useRef(Infinity)
 
   /** Liefert false, wenn der Server nicht erreichbar war. */
   const refresh = useCallback(async (): Promise<boolean> => {
     try {
+      const sentAt = Date.now()
       const next = await api.roomState(roomId)
+      // Die schnellste Antwort liefert die genaueste Uhrzeit.
+      const trip = Date.now() - sentAt
+      if (trip < bestTrip.current) {
+        bestTrip.current = trip
+        setClockOffset(Date.parse(next.server_time) - sentAt - trip / 2)
+      }
       // Antworten können sich überholen, ein älterer Stand darf keinen neueren ersetzen.
       setState((old) => (old && old.room.id === next.room.id && old.room.version > next.room.version ? old : next))
       setOffline(false)
@@ -90,5 +101,5 @@ export function useRoom(roomId: string): RoomConnection {
     }
   }, [roomId, refresh])
 
-  return { state, offline, gone, refresh }
+  return { state, offline, gone, clockOffset, refresh }
 }

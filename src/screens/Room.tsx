@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { navigate, paths, usePath } from '../app/router'
 import { Button } from '../components/Button'
 import { Notice } from '../components/Notice'
-import { PlayerList } from '../components/PlayerList'
 import { Screen } from '../components/Screen'
 import { api } from '../game/api'
 import { useRoom } from '../game/useRoom'
 import { forgetRoom, loadRoom, type SavedRoom } from '../lib/savedRoom'
+import { Game } from './Game'
 import { Lobby } from './Lobby'
 
 /** Raumansicht unter /raum/CODE. Wer nicht dabei ist, landet beim Beitritt. */
@@ -23,7 +23,7 @@ export function Room() {
 }
 
 function OpenRoom({ saved }: { saved: SavedRoom }) {
-  const { state, offline, gone, refresh } = useRoom(saved.id)
+  const { state, offline, gone, clockOffset, refresh } = useRoom(saved.id)
 
   useEffect(() => {
     if (gone) forgetRoom()
@@ -59,17 +59,6 @@ function OpenRoom({ saved }: { saved: SavedRoom }) {
     navigate(paths.home)
   }
 
-  if (state.room.status === 'lobby') {
-    return <Lobby state={state} offline={offline} refresh={refresh} onLeave={leave} />
-  }
-
-  // Entfällt, sobald die Spielansicht gebaut ist (Phase 5).
-  return (
-    <Screen title="Das Spiel läuft" actions={<Button onClick={() => void leave()}>Raum verlassen</Button>}>
-      <div className="space-y-6">
-        <Notice>Die Ansicht zum Raten wird gerade gebaut.</Notice>
-        <PlayerList players={state.players} room={state.room} me={state.me} />
-      </div>
-    </Screen>
-  )
+  const View = state.room.status === 'lobby' ? Lobby : Game
+  return <View state={state} offline={offline} clockOffset={clockOffset} refresh={refresh} onLeave={leave} />
 }

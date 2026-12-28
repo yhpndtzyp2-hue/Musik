@@ -1,70 +1,36 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { paths } from '../app/router'
 import { Button } from '../components/Button'
-import { ModePicker } from '../components/ModePicker'
+import { HostSettings, settingsOf } from '../components/HostSettings'
+import { LeaveButton } from '../components/LeaveButton'
 import { Notice } from '../components/Notice'
 import { PlayerList } from '../components/PlayerList'
 import { QrCode } from '../components/QrCode'
 import { Screen } from '../components/Screen'
-import { Stepper } from '../components/Stepper'
 import { api } from '../game/api'
-import { toGameError } from '../game/errors'
 import { djHint } from '../game/settings'
-import { limits, type RoomState, type Settings } from '../game/types'
+import type { RoomState } from '../game/types'
+import { useAction } from '../game/useAction'
 
-interface Props {
+export interface RoomViewProps {
   state: RoomState
   offline: boolean
+  /** Unterschied zwischen der Uhr des Servers und der des Handys in Millisekunden. */
+  clockOffset: number
   refresh: () => Promise<boolean>
   onLeave: () => Promise<void>
 }
 
-export function Lobby({ state, offline, refresh, onLeave }: Props) {
+export function Lobby({ state, offline, refresh, onLeave }: RoomViewProps) {
   const { room, players, me } = state
   const isHost = room.host_id === me
   const host = players.find((player) => player.id === room.host_id)
   const inviteLink = `${window.location.origin}${paths.join}?code=${room.code}`
 
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string>()
+  const settings = settingsOf(state)
+
+  const { busy, error, run } = useAction(refresh)
   const [copied, setCopied] = useState(false)
-  const [confirmLeave, setConfirmLeave] = useState(false)
-  // Zeigt eine Änderung sofort an, bis der Server sie bestätigt hat.
-  const [pending, setPending] = useState<Settings>()
-
-  const settings: Settings = pending ?? {
-    rounds: room.rounds_total,
-    seconds: room.guess_seconds,
-    musicMode: room.music_mode,
-    musicUser: room.music_user,
-  }
-
-  // Die Rückfrage verschwindet von selbst wieder, falls man sich vertippt hat.
-  useEffect(() => {
-    if (!confirmLeave) return
-    const timer = setTimeout(() => setConfirmLeave(false), 4000)
-    return () => clearTimeout(timer)
-  }, [confirmLeave])
-
-  const run = async (action: () => Promise<unknown>) => {
-    setBusy(true)
-    setError(undefined)
-    try {
-      await action()
-      await refresh()
-    } catch (reason) {
-      setError(toGameError(reason).message)
-    } finally {
-      setBusy(false)
-      setPending(undefined)
-    }
-  }
-
-  const change = (part: Partial<Settings>) => {
-    const next = { ...settings, ...part }
-    setPending(next)
-    void run(() => api.updateSettings(room.id, next))
-  }
 
   const invite = async () => {
     const data = { title: 'Musik', text: `Spiel mit, der Code ist ${room.code}.`, url: inviteLink }
@@ -124,47 +90,7 @@ export function Lobby({ state, offline, refresh, onLeave }: Props) {
         </section>
 
         {isHost ? (
-          <section className="space-y-5">
-            <h2 className="text-xl font-extrabold">Einstellungen</h2>
-            <Stepper
-              label="Runden"
-              hint={djHint(settings, players.length)}
-              value={settings.rounds}
-              {...limits.rounds}
-              disabled={busy}
-              onChange={(rounds) => change({ rounds })}
-            />
-            <Stepper
-              label="Ratezeit"
-              unit="Sek."
-              value={settings.seconds}
-              {...limits.seconds}
-              disabled={busy}
-              onChange={(seconds) => change({ seconds })}
-            />
-            <ModePicker
-              value={settings.musicMode}
-              disabled={busy}
-              onChange={(musicMode) => change({ musicMode, musicUser: musicMode === 'fest' ? me : null })}
-            />
-            {settings.musicMode === 'fest' && (
-              <label className="block">
-                <span className="mb-2 block text-lg font-bold">Wer bedient das Musik-Handy?</span>
-                <select
-                  value={settings.musicUser ?? me}
-                  disabled={busy}
-                  onChange={(event) => change({ musicUser: event.target.value })}
-                  className="h-16 w-full rounded-knopf bg-white px-4 text-xl font-bold text-kiste-dunkel"
-                >
-                  {players.map((player) => (
-                    <option key={player.id} value={player.id}>
-                      {player.name}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </section>
+          <HostSettings state={state} busy={busy} run={run} />
         ) : (
           <section>
             <h2 className="text-xl font-extrabold">So wird gespielt</h2>
@@ -174,14 +100,7 @@ export function Lobby({ state, offline, refresh, onLeave }: Props) {
           </section>
         )}
 
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => (confirmLeave ? void run(onLeave) : setConfirmLeave(true))}
-          className="min-h-12 w-full rounded-knopf border-2 border-kiste-hell/50 px-4 font-bold text-kiste-hell"
-        >
-          {confirmLeave ? 'Wirklich verlassen?' : 'Raum verlassen'}
-        </button>
+        <LeaveButton disabled={busy} onLeave={() => void run(onLeave)} />
       </div>
     </Screen>
   )

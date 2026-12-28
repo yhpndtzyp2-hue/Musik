@@ -299,6 +299,46 @@ describe('Ganzes Spiel', () => {
   })
 })
 
+describe('Song austauschen', () => {
+  beforeEach(async () => {
+    await openRoom()
+    await host.call('start_game', room)
+  })
+
+  it('gibt demselben DJ einen anderen Song und verwirft Antworten', async () => {
+    const { dj, guessers, number } = await startRound()
+    await guessers[0]!.call('submit_answer', room, number, 0)
+    const before = await dj.call('get_dj_song', room)
+    await expect(guessers[0]!.call('replace_song', room, number)).rejects.toThrow('dj_only')
+    await dj.call('replace_song', room, number)
+    expect(await dj.call('get_dj_song', room)).not.toEqual(before)
+    expect((await state(guessers[0]!)).round).toMatchObject({ status: 'waiting', dj_id: dj.id, my_position: null, ends_at: null })
+  })
+
+  it('geht nach der Auflösung nicht mehr', async () => {
+    const { dj, number } = await startRound()
+    await expireRound()
+    await dj.call('close_round', room)
+    await expect(dj.call('replace_song', room, number)).rejects.toThrow('round_over')
+  })
+
+  it('lässt genau die eingestellte Ratezeit', async () => {
+    await startRound()
+    const { rows } = await server.db.query<{ seconds: number }>(
+      'select extract(epoch from ends_at - started_at)::int as seconds from private.rounds',
+    )
+    expect(rows[0]!.seconds).toBe(45)
+  })
+
+  it('nimmt nur richtige YouTube-Links an', async () => {
+    const add = (url: string) =>
+      server.db.query(`insert into private.song_sources select id, 'youtube', $1 from private.songs limit 1`, [url])
+    await expect(add('https://www.youtube.com/watch?v=kurz')).rejects.toThrow('song_sources_check')
+    await expect(add('https://evil.example/watch?v=djV11Xbc914')).rejects.toThrow('song_sources_check')
+    await add('https://www.youtube.com/watch?v=djV11Xbc914&t=12s')
+  })
+})
+
 describe('Wenn jemand fehlt', () => {
   beforeEach(async () => {
     await openRoom()
