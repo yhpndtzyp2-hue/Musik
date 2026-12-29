@@ -233,8 +233,9 @@ Nicht gewählt (Recherche 27.12.2026):
 
 ## Songliste
 
-Stand 28.12.2026: 500 Songs von 1908 bis 2026, davon 37 deutsche und 54 Hip-Hop, 18 aus
-der Zeit vor 1960. Die Liste steht nur in der Datenbank (`private.songs`,
+Stand 29.12.2026: 805 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
+darunter 37 deutsche, 54 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 305 stehen nur in
+den beiden Rap-Richtungen. Die Liste steht nur in der Datenbank (`private.songs`,
 `private.song_sources`).
 
 - Es zählt das Jahr der ersten Veröffentlichung dieser Fassung, nicht das von Remaster
@@ -259,8 +260,8 @@ der Zeit vor 1960. Die Liste steht nur in der Datenbank (`private.songs`,
   Songs von selbst an. Für eine neue Richtung reichen eine Zeile dort und passende Songs.
 - Ein Song kann zu mehreren gehören (`songs.categories`). Zur bunten Mischung (`mix`) gehören
   nur die 500 Songs von oben, die neuen stehen allein in ihrer Richtung.
-- Ausgesucht sind für Deutschrap 146 Songs, davon 143 neue, für Hip-Hop und Rap auf Englisch
-  210 Songs, davon 162 neue und 48 aus der bunten Mischung. Bei den neuen Videos ist geprüft,
+- Deutschrap hat 146 Songs, davon 143 neue. Hip-Hop und Rap auf Englisch hat 210 Songs, davon
+  162 neue und 48 aus der bunten Mischung. Bei den neuen Videos ist geprüft,
   dass es sie gibt, dass sie auf fremden Seiten laufen dürfen und dass sie vom Kanal des
   Künstlers, seines Labels oder von YouTube Music stammen.
 - Reichen die Songs für die eingestellten Runden nicht, startet das Spiel nicht und sagt das.
