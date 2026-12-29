@@ -10,7 +10,7 @@ const messages: Record<string, string> = {
   dj_only: 'Das darf nur der DJ dieser Runde.',
   game_running: 'Das Spiel läuft schon.',
   not_enough_players: 'Ihr müsst mindestens zu zweit sein.',
-  not_enough_songs: 'Für so viele Runden gibt es noch nicht genug Songs.',
+  not_enough_songs: 'Für so viele Runden reichen die Songs dieser Musik nicht. Nehmt weniger Runden oder mehr Musik dazu.',
   is_table: 'Unter diesem Code läuft ein Spieltisch.',
   not_a_table: 'Unter diesem Code läuft kein Spieltisch. Prüfe den Code auf dem Tablet.',
   same_device: 'Dieses Gerät ist schon der Spieltisch. Nimm für die Musik ein zweites.',

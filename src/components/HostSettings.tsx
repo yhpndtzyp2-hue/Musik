@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { api } from '../game/api'
-import { djHint } from '../game/settings'
+import { chosenCategories, djHint } from '../game/settings'
 import { limits, type RoomState, type Settings } from '../game/types'
 import { EndingPicker } from './EndingPicker'
 import { ModePicker } from './ModePicker'
+import { MusicPicker } from './MusicPicker'
 import { Stepper } from './Stepper'
 
 interface Props {
@@ -12,11 +13,12 @@ interface Props {
   run: (action: () => Promise<unknown>) => Promise<void>
 }
 
-export function settingsOf({ room }: RoomState): Settings {
+export function settingsOf({ room, categories }: RoomState): Settings {
   return {
     rounds: room.rounds_total,
     target: room.target_cards,
     seconds: room.guess_seconds,
+    categories: chosenCategories(categories),
     musicMode: room.music_mode,
     musicUser: room.music_user,
   }
@@ -37,6 +39,7 @@ export function HostSettings({ state, busy, run }: Props) {
   return (
     <section className="space-y-5">
       <h2 className="text-xl font-extrabold">Einstellungen</h2>
+      <MusicPicker categories={state.categories} value={settings.categories} disabled={busy} onChange={(categories) => change({ categories })} />
       <EndingPicker value={settings} hint={djHint(settings, players.length)} disabled={busy} onChange={change} />
       <Stepper
         label="Ratezeit"

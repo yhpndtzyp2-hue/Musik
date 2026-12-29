@@ -40,7 +40,7 @@
 ## Phase 5: Spielmechanik
 
 - [x] Songliste mit Jahr der Erstveröffentlichung: 500 Songs in der Datenbank
-- [x] Songauswahl: jeder Song höchstens einmal pro Raum
+- [x] Songauswahl: jeder Song kommt erst wieder, wenn alle dran waren
 - [x] Musik-Modi: DJ wechselt jede Runde oder festes Musik-Handy
 - [x] Zeitleiste mit Ziehen und Antippen
 - [x] Punkte, Rundenauswertung, Gewinner, neue Runde (mit simulierten Handys getestet)
@@ -52,6 +52,8 @@
 - [x] Private Seite: Passwort vom Besitzer festgelegt, die Tür ist zu (28.12.2026)
 - [x] Pause für Handys, Musik-Handy und Tablet (mit simulierten Geräten getestet)
 - [ ] Pause: vom Besitzer für die Live-Seite freigegeben
+- [x] Musikrichtungen: Bunt gemischt, Deutschrap, Hip-Hop und Rap auf Englisch (mit simulierten Geräten getestet)
+- [ ] Musikrichtungen: Songs in der Datenbank und vom Besitzer für die Live-Seite freigegeben
 - [ ] Ganzes Spiel mit echten Handys gespielt
 - [ ] Spieltisch mit echtem Tablet gespielt
 - [ ] Gleichstand und Rundenzahl entschieden
@@ -77,5 +79,5 @@
 
 ## Später
 
-Spielerprofile, Statistiken, Freundeslisten, Musik-Kategorien, Schwierigkeitsgrade,
+Spielerprofile, Statistiken, Freundeslisten, weitere Musikrichtungen, Schwierigkeitsgrade,
 Spiellängen, Ranglisten, Spielhistorie, private und öffentliche Räume.

@@ -64,6 +64,9 @@ export function HowTo() {
         <li>Je nach Einstellung gewinnt, wer nach der letzten Runde die meisten Platten hat oder wer zuerst zehn hat.</li>
       </ol>
       <p className="mt-4 text-[17px] leading-6">
+        <b>Welche Musik?</b> Das stellt ihr vor dem Start ein: bunt gemischt oder zum Beispiel nur Deutschrap.
+      </p>
+      <p className="mt-4 text-[17px] leading-6">
         <b>Kurz unterbrechen?</b> Tippe auf Pause. Musik und Zeit bleiben für alle stehen, bis jemand weiterspielt.
       </p>
       <p className="mt-4 text-[17px] leading-6">

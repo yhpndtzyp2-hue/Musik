@@ -58,10 +58,24 @@ export interface Card {
   round: number
 }
 
+/** Eine Musikrichtung zur Auswahl. Welche es gibt, steht in der Datenbank. */
+export interface Category {
+  id: string
+  title: string
+  /** So viele Songs gehören dazu, und aus diesen Jahren sind sie. */
+  songs: number
+  from: number
+  to: number
+  /** Für diesen Raum ausgewählt. */
+  chosen: boolean
+}
+
 export interface RoomState {
   server_time: string
   me: string
   room: RoomInfo
+  /** Nur vor und nach dem Spiel. */
+  categories: Category[] | null
   players: PlayerInfo[]
   winners: string[] | null
   timeline: Card[]
@@ -78,9 +92,14 @@ export interface Ending {
 
 export interface Settings extends Ending {
   seconds: number
+  /** Musikrichtungen, aus denen die Songs kommen. */
+  categories: string[]
   musicMode: MusicMode
   musicUser: string | null
 }
+
+/** Am Tisch gibt es kein „Wer legt auf?“, dort spielt immer das Musik-Handy. */
+export type TableRules = Omit<Settings, 'musicMode' | 'musicUser'>
 
 export const limits = {
   rounds: { min: 1, max: 60 },

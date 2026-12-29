@@ -4,6 +4,7 @@ import { Notice } from '../components/Notice'
 import { Screen } from '../components/Screen'
 import { Standings } from '../components/Standings'
 import { api } from '../game/api'
+import { chosenCategories } from '../game/settings'
 import { useAction } from '../game/useAction'
 import type { RoomViewProps } from '../screens/Lobby'
 
@@ -16,7 +17,12 @@ export function TableOver({ state, offline, refresh, onLeave, onEdit }: RoomView
   const names = seated.filter((player) => winners?.includes(player.id)).map((player) => player.name)
 
   const rematch = () =>
-    api.startTable(room.id, seated.map((player) => player.name), { rounds: room.rounds_total, target: room.target_cards, seconds: room.guess_seconds })
+    api.startTable(room.id, seated.map((player) => player.name), {
+      rounds: room.rounds_total,
+      target: room.target_cards,
+      seconds: room.guess_seconds,
+      categories: chosenCategories(state.categories),
+    })
 
   return (
     <Screen

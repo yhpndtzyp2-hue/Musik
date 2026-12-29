@@ -1,9 +1,9 @@
 # Architektur
 
-Stand: 28.12.2026, vom Besitzer freigegeben. Punkte unter „Noch offen“ entscheidet er
+Stand: 29.12.2026, vom Besitzer freigegeben. Punkte unter „Noch offen“ entscheidet er
 noch.
 
-## Entscheidungen des Besitzers (28.12.2026)
+## Entscheidungen des Besitzers (28. und 29.12.2026)
 
 - **Musik:** Pro Runde ist ein Spieler DJ. Der Song läuft als YouTube-Video in unserer
   App, nur auf seinem Handy und ohne Abo. Er sieht dabei Titel und Jahr, deshalb rät er
@@ -11,6 +11,9 @@ noch.
 - **Songliste:** Überwiegend internationale Hits quer durch die Stile, auch Hip-Hop, dazu
   einige bekannte deutsche Songs. Jahre 1900 bis heute, mehrere Songs pro Jahr erlaubt.
   400 bis 500 Songs, und zwar nur Hits, die man wirklich kennt.
+- **Musikrichtungen:** Vor dem Spiel wählt der Host, welche Musik läuft: „Bunt gemischt“
+  (die 500 Songs), „Deutschrap“ von 2014 bis 2026 oder „Hip-Hop und Rap auf Englisch“ ab
+  1980. Die beiden Rap-Richtungen lassen sich zusammen wählen.
 - **Zwei Musik-Modi:** Der Host wählt vor dem Spiel.
   - „DJ wechselt“: jede Runde ein anderer Spieler, die Musik kommt aus seinem Handy.
   - „Festes Musik-Handy“: ein Handy bleibt an der Box und spielt jeden Song. Wer es
@@ -50,7 +53,7 @@ keine Tabelle Zugriff, auch nicht lesend. Sie rufen nur diese Funktionen auf:
 | `join_room` | beitreten oder nach Abbruch zurückkehren |
 | `leave_room` | Raum verlassen, Host und DJ werden bei Bedarf neu bestimmt |
 | `get_room_state` | der ganze Raumstand, soweit ihn dieser Spieler sehen darf |
-| `update_settings` | nur Host: Rundenzahl, Ratezeit, Musik-Modus |
+| `update_settings` | nur Host: Rundenzahl, Ratezeit, Musik-Modus, Musikrichtungen |
 | `start_game` | nur Host: Startkarten verteilen, erste Runde anlegen, auch für eine Revanche |
 | `get_dj_song` | nur DJ der laufenden Runde: Link zum Song holen |
 | `start_round` | nur DJ: Runde freigeben, Ratezeit beginnt |
@@ -75,18 +78,20 @@ senden darf kein Handy.
 Alle Tabellen liegen im Schema `private`, das von außen nicht erreichbar ist.
 
 - `rooms`: Code, Spielart (Handys oder Tisch), Host, Status, Einstellungen (darunter
-  Rundenzahl, Kartenziel und Musik-Modus), aktuelle Runde, seit wann und von wem angehalten
+  Rundenzahl, Kartenziel, Musik-Modus und Musikrichtungen), aktuelle Runde, seit wann und
+  von wem angehalten
 - `players`: Raum, Nutzer, Name, Farbe, zuletzt gesehen, ab welcher Runde dabei; der
   Punktestand ist die Zahl der Karten
 - `rounds`: Raum, Nummer, DJ, am Tisch wer dran ist, Status, Startzeit, Ende
 - `answers`: Runde, Spieler, Position, Ergebnis; eindeutig pro Runde und Spieler
 - `timeline_cards`: Karten in der Zeitleiste eines Spielers
-- `songs`: Titel, Interpret, Jahr, Genre, Region
+- `songs`: Titel, Interpret, Jahr, Genre, Region, Musikrichtungen
+- `categories`: die wählbaren Musikrichtungen mit Titel und Reihenfolge
 - `song_sources`: Link zum YouTube-Video, getrennt von den Metadaten, dazu wie oft ein DJ
   gemeldet hat, dass es nicht läuft. Andere Dienste sind möglich, aber nicht befüllt
 - `song_checks`: ob das Video eines Songs läuft oder gesperrt ist
 - `round_secrets`: welcher Song in welcher Runde läuft
-- `used_songs`: welche Songs in diesem Raum schon vorkamen
+- `used_songs`: welche Songs in diesem Raum schon vorkamen und wann zuletzt
 - `door`: eine Zeile mit dem verschlüsselten Passwort des Besitzers
 - `access`: ein Eintrag je Gerät mit Name, Stand (wartet, erlaubt, abgelehnt) und letztem Besuch
 - `wrong_passwords`: Fehlversuche der letzten Stunde
@@ -97,7 +102,9 @@ DJ bekommt den Link vorher, über `get_dj_song`.
 
 ## Ablauf einer Runde
 
-1. Der Server bestimmt den DJ und zieht einen Song, der in diesem Raum noch nicht lief.
+1. Der Server bestimmt den DJ und zieht einen Song aus den gewählten Musikrichtungen, der
+   in diesem Raum noch nicht lief. Waren alle schon dran, kommt der, der am längsten her ist
+   und in keiner Reihe liegt.
 2. Der DJ startet das Video in unserer App. Sobald es wirklich spielt, beginnt die
    Ratezeit. Läuft es nicht, holt „Anderen Song nehmen“ einen neuen Song.
 3. Alle anderen hören zu, legen den Song in ihre Zeitleiste und bestätigen.
@@ -245,6 +252,20 @@ der Zeit vor 1960. Die Liste steht nur in der Datenbank (`private.songs`,
 - Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
   Kanal des Künstlers oder seiner Plattenfirma.
 - Beginnt ein Video mit einer langen Filmszene, steht die Startzeit im Link (`&t=40s`).
+
+### Musikrichtungen
+
+- Welche es gibt, steht in `private.categories`, die App zeigt sie samt Zahl und Jahren der
+  Songs von selbst an. Für eine neue Richtung reichen eine Zeile dort und passende Songs.
+- Ein Song kann zu mehreren gehören (`songs.categories`). Zur bunten Mischung (`mix`) gehören
+  nur die 500 Songs von oben, die neuen stehen allein in ihrer Richtung.
+- Ausgesucht sind für Deutschrap 146 Songs, davon 143 neue, für Hip-Hop und Rap auf Englisch
+  210 Songs, davon 162 neue und 48 aus der bunten Mischung. Bei den neuen Videos ist geprüft,
+  dass es sie gibt, dass sie auf fremden Seiten laufen dürfen und dass sie vom Kanal des
+  Künstlers, seines Labels oder von YouTube Music stammen.
+- Reichen die Songs für die eingestellten Runden nicht, startet das Spiel nicht und sagt das.
+- Am Tablet merkt sich die App die Auswahl, im Raum mit Handys gilt immer zuerst die bunte
+  Mischung.
 
 ## Kostenlose Tarife
 

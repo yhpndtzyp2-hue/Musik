@@ -9,7 +9,7 @@ import { PlayerList } from '../components/PlayerList'
 import { QrCode } from '../components/QrCode'
 import { Screen } from '../components/Screen'
 import { api } from '../game/api'
-import { djHint, endingText } from '../game/settings'
+import { djHint, endingText, musicText } from '../game/settings'
 import type { RoomState } from '../game/types'
 import { useAction } from '../game/useAction'
 
@@ -67,13 +67,13 @@ export function Lobby({ state, offline, refresh, onLeave }: RoomViewProps) {
         {error && <Notice>{error}</Notice>}
 
         <section aria-label="Einladen" className="flex items-stretch gap-4">
-          <div className="w-36 flex-none">
+          <div className="w-36 flex-none max-[359px]:w-28">
             <QrCode value={inviteLink} label={`QR-Code zum Beitreten, Code ${room.code}`} />
           </div>
           <div className="flex min-w-0 flex-1 flex-col justify-between">
             <div>
               <p className="font-semibold text-kiste-hell">Code</p>
-              <p className="schrift-breit text-[42px] leading-12 tracking-[0.06em]">{room.code}</p>
+              <p className="schrift-breit text-[42px] leading-12 tracking-[0.06em] max-[379px]:text-[36px] max-[359px]:text-[34px]">{room.code}</p>
             </div>
             <button
               type="button"
@@ -96,7 +96,7 @@ export function Lobby({ state, offline, refresh, onLeave }: RoomViewProps) {
           <section>
             <h2 className="text-xl font-extrabold">So wird gespielt</h2>
             <p className="mt-1 text-lg leading-7 text-kiste-hell">
-              {endingText(settings)} Ihr habt je {settings.seconds} Sekunden Ratezeit. {djHint(settings, players.length)}.
+              {musicText(state.categories)} {endingText(settings)} Ihr habt je {settings.seconds} Sekunden Ratezeit. {djHint(settings, players.length)}.
             </p>
           </section>
         )}
