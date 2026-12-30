@@ -256,7 +256,15 @@ Video auf dem iPhone nicht läuft.
   gelten 8 Fehler am Stück als Störung bei YouTube und werden nicht gespeichert.
 - Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
   Kanal des Künstlers oder seiner Plattenfirma.
-- Beginnt ein Video mit einer langen Filmszene, steht die Startzeit im Link (`&t=40s`).
+- Beginnt ein Video mit einer langen Filmszene oder einem langen Vorspiel, steht die
+  Startzeit im Link (`&t=40s`).
+- **Startzeit auf dem iPhone:** Sagt man dem Player gleich beim Laden, dass er in der Mitte
+  beginnen soll, bleibt er auf dem iPhone hängen (vom Besitzer gemeldet, 30.12.2026).
+  Deshalb läuft jeder Song vorne an und springt nach einem Augenblick
+  (`src/audio/songStart.ts`). Hängt der Sprung drei Sekunden, versucht es die App 4 und dann
+  10 Sekunden weiter vorne.
+- Als gestartet gilt ein Song, sobald er wirklich weiterläuft, egal an welcher Stelle. Spult
+  jemand am Handy von Hand, geht es am Tisch deshalb sofort weiter.
 
 ### Musikrichtungen
 

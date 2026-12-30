@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { BUFFERING, loadYouTube, PLAYER_HOST, PLAYING, type Video, type YouTubePlayer } from '../audio/youtube'
+import { songStart } from '../audio/songStart'
+import { BUFFERING, loadYouTube, PLAYER_HOST, PLAYING, UNSTARTED, type Video, type YouTubePlayer } from '../audio/youtube'
 
 interface Props {
   video: Video
@@ -22,13 +23,21 @@ export function YouTubeVideo({ video, paused, onPlaying, onProblem, onBlocked }:
   const frame = useRef<HTMLDivElement>(null)
   const ready = useRef<YouTubePlayer | null>(null)
   const current = useRef(video)
+  /** Prüft mehrmals pro Sekunde, ob der Song schon läuft. */
   const watch = useRef<ReturnType<typeof setInterval>>(undefined)
+  /** Dieser Song lief schon, er springt nicht noch einmal. */
+  const hasPlayed = useRef(false)
   /** Nach der Pause weiterspielen, denn vorher lief Musik. */
   const goesOn = useRef(false)
   const latest = useRef({ paused, onPlaying, onProblem, onBlocked })
   useEffect(() => {
     latest.current = { paused, onPlaying, onProblem, onBlocked }
   })
+
+  const stopWatching = () => {
+    clearInterval(watch.current)
+    watch.current = undefined
+  }
 
   useEffect(() => {
     let player: YouTubePlayer | undefined
@@ -46,24 +55,31 @@ export function YouTubeVideo({ video, paused, onPlaying, onProblem, onBlocked }:
           videoId: first.id,
           width: '100%',
           height: '100%',
-          playerVars: { start: first.start, playsinline: 1, rel: 0, hl: 'de', origin: window.location.origin },
+          playerVars: { playsinline: 1, rel: 0, hl: 'de', origin: window.location.origin },
           events: {
             onReady: ({ target }) => {
               ready.current = target
               if (current.current !== first) play(target, current.current)
             },
             onStateChange: ({ data, target }) => {
-              clearInterval(watch.current)
+              // So meldet sich ein neues Video. Was vom alten noch kam, zählt nicht mehr.
+              if (data === UNSTARTED) stopWatching()
               if (data !== PLAYING) return
               if (latest.current.paused) {
                 goesOn.current = true
                 target.pauseVideo()
                 return
               }
+              if (watch.current !== undefined) return
+              const step = songStart(hasPlayed.current ? 0 : current.current.start)
               watch.current = setInterval(() => {
-                if (target.getCurrentTime() <= current.current.start + 0.2) return
-                clearInterval(watch.current)
-                latest.current.onPlaying()
+                if (latest.current.paused) return
+                const next = step(target.getPlayerState(), target.getCurrentTime(), Date.now())
+                if (next === 'plays') {
+                  stopWatching()
+                  hasPlayed.current = true
+                  latest.current.onPlaying()
+                } else if (next) target.seekTo(next.seek, true)
               }, 200)
             },
             onAutoplayBlocked: () => latest.current.onBlocked?.(),
@@ -79,7 +95,7 @@ export function YouTubeVideo({ video, paused, onPlaying, onProblem, onBlocked }:
     return () => {
       stopped = true
       ready.current = null
-      clearInterval(watch.current)
+      stopWatching()
       player?.destroy()
       container.replaceChildren()
     }
@@ -89,7 +105,8 @@ export function YouTubeVideo({ video, paused, onPlaying, onProblem, onBlocked }:
   useEffect(() => {
     if (current.current.id === id && current.current.start === start) return
     current.current = { id, start }
-    clearInterval(watch.current)
+    hasPlayed.current = false
+    stopWatching()
     if (ready.current) play(ready.current, current.current)
   }, [id, start])
 
@@ -108,4 +125,5 @@ export function YouTubeVideo({ video, paused, onPlaying, onProblem, onBlocked }:
   return <div ref={frame} className="aspect-video min-h-[200px] w-full bg-vinyl [&>iframe]:block [&>iframe]:size-full" />
 }
 
-const play = (player: YouTubePlayer, { id, start }: Video) => player.loadVideoById({ videoId: id, startSeconds: start })
+// Immer von vorne: Beginnt ein Video gleich in der Mitte, bleibt das iPhone hängen.
+const play = (player: YouTubePlayer, { id }: Video) => player.loadVideoById({ videoId: id, startSeconds: 0 })

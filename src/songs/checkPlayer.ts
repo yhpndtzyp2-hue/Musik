@@ -42,7 +42,8 @@ export async function openCheckPlayer(frame: HTMLElement, host: string, first: V
           clearTimeout(timer)
           setTimeout(() => resolve(outcome), BREATH)
         }
-        player.loadVideoById({ videoId: video.id, startSeconds: video.start })
+        // Zum Prüfen reicht der Anfang, auch wenn der Song im Spiel später einsetzt.
+        player.loadVideoById({ videoId: video.id, startSeconds: 0 })
       }),
     close: () => {
       player.destroy()

@@ -68,6 +68,9 @@
 - [x] Bei jedem Video geprüft, dass es zum Song gehört
 - [ ] Abspielen auf dem iPhone des Besitzers getestet
 - [ ] Am Musik-Handy starten die nächsten Songs auf dem iPhone von selbst
+- [x] Songs mit Startzeit bleiben nicht mehr hängen, und Spulen von Hand hält den Tisch nicht
+  mehr auf (mit simuliertem iPhone getestet)
+- [ ] Sprung zum Gesang bei den arabischen Songs auf dem iPhone des Besitzers getestet
 - [x] Gesperrte Videos ersetzt die App im Spiel von selbst
 - [x] Prüfseite für alle Videos auf dem Handy des Besitzers (mit simuliertem Handy getestet)
 - [x] Alle Videos auf dem iPhone des Besitzers geprüft (30.12.2026)

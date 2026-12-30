@@ -5,6 +5,7 @@ export interface YouTubePlayer {
   getPlayerState: () => number
   loadVideoById: (video: { videoId: string; startSeconds: number }) => void
   getCurrentTime: () => number
+  seekTo: (seconds: number, allowSeekAhead: boolean) => void
   getVideoData: () => { title?: string; author?: string }
   destroy: () => void
 }
@@ -35,8 +36,10 @@ declare global {
   }
 }
 
-/** Zustände „spielt“ und „lädt gerade nach“ aus der YouTube-Schnittstelle. */
+/** Zustände „noch nicht gestartet“, „spielt“, „angehalten“ und „lädt gerade nach“ aus der YouTube-Schnittstelle. */
+export const UNSTARTED = -1
 export const PLAYING = 1
+export const PAUSED = 2
 export const BUFFERING = 3
 
 /** Datensparsame Adresse, über die alle Videos im Spiel laufen. */
@@ -66,6 +69,7 @@ export function loadYouTube(): Promise<YouTubeApi> {
 
 export interface Video {
   id: string
+  /** Ab dieser Sekunde soll der Song laufen, siehe songStart. */
   start: number
 }
 
