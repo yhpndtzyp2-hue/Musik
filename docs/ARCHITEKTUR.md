@@ -251,8 +251,7 @@ Video auf dem iPhone nicht läuft.
   und stumm an (`song_check`, `report_song`, `recheck_songs`). Gesperrte bekommen einen
   zweiten Versuch über www.youtube.com, um zu sehen, ob es an der datensparsamen Adresse
   liegt (`plain_ok`). Bekommt ein Song ein anderes Video, gilt er wieder als ungeprüft.
-  Stand 30.12.2026: 1312 Songs liefen auf dem iPhone des Besitzers. Die 20 zuletzt
-  ergänzten von George Wassouf sind dort noch nicht geprüft.
+  Stand 30.12.2026: Alle 1332 eingeschalteten Songs liefen auf dem iPhone des Besitzers.
 - **Gesperrte noch mal prüfen:** Dabei zählt jeder Fehler sofort. Beim normalen Durchgang
   gelten 8 Fehler am Stück als Störung bei YouTube und werden nicht gespeichert.
 - Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
