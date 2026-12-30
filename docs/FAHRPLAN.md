@@ -72,7 +72,7 @@
 - [x] Alle Videos auf dem iPhone des Besitzers geprüft (30.12.2026)
 - [x] Gesperrte Videos ersetzt oder ausgeschaltet (30.12.2026)
 - [x] Prüfseite: „Gesperrte noch mal prüfen“ verliert bei vielen gesperrten nichts mehr
-- [ ] Korrektur der Prüfseite vom Besitzer für die Live-Seite freigegeben
+- [x] Korrektur der Prüfseite vom Besitzer für die Live-Seite freigegeben (30.12.2026)
 
 ## Phase 7: Fertigstellung
 
