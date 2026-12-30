@@ -1,9 +1,9 @@
 # Architektur
 
-Stand: 29.12.2026, vom Besitzer freigegeben. Punkte unter „Noch offen“ entscheidet er
+Stand: 30.12.2026, vom Besitzer freigegeben. Punkte unter „Noch offen“ entscheidet er
 noch.
 
-## Entscheidungen des Besitzers (28. und 29.12.2026)
+## Entscheidungen des Besitzers (28. bis 30.12.2026)
 
 - **Musik:** Pro Runde ist ein Spieler DJ. Der Song läuft als YouTube-Video in unserer
   App, nur auf seinem Handy und ohne Abo. Er sieht dabei Titel und Jahr, deshalb rät er
@@ -12,8 +12,8 @@ noch.
   einige bekannte deutsche Songs. Jahre 1900 bis heute, mehrere Songs pro Jahr erlaubt.
   400 bis 500 Songs, und zwar nur Hits, die man wirklich kennt.
 - **Musikrichtungen:** Vor dem Spiel wählt der Host, welche Musik läuft: „Bunt gemischt“
-  (die 500 Songs), „Deutschrap“ von 2010 bis 2026 oder „Hip-Hop und Rap auf Englisch“ ab
-  1980. Die beiden Rap-Richtungen lassen sich zusammen wählen.
+  (die 500 Songs), „Deutschrap“ von 2010 bis 2026, „Hip-Hop und Rap auf Englisch“ ab 1980
+  oder „Arabisch“ ab 1986. Außer der bunten Mischung lassen sich alle zusammen wählen.
 - **Zwei Musik-Modi:** Der Host wählt vor dem Spiel.
   - „DJ wechselt“: jede Runde ein anderer Spieler, die Musik kommt aus seinem Handy.
   - „Festes Musik-Handy“: ein Handy bleibt an der Box und spielt jeden Song. Wer es
@@ -233,9 +233,9 @@ Nicht gewählt (Recherche 27.12.2026):
 
 ## Songliste
 
-Stand 30.12.2026: 1011 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
-darunter 37 deutsche, 55 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 511 stehen nur in
-den beiden Rap-Richtungen. Die Liste steht nur in der Datenbank (`private.songs`,
+Stand 30.12.2026: 1312 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
+darunter 37 deutsche, 55 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 812 stehen nur in
+den anderen Richtungen. Die Liste steht nur in der Datenbank (`private.songs`,
 `private.song_sources`). 6 weitere Songs sind ausgeschaltet (`active = false`), weil ihr
 Video auf dem iPhone nicht läuft.
 
@@ -251,7 +251,8 @@ Video auf dem iPhone nicht läuft.
   und stumm an (`song_check`, `report_song`, `recheck_songs`). Gesperrte bekommen einen
   zweiten Versuch über www.youtube.com, um zu sehen, ob es an der datensparsamen Adresse
   liegt (`plain_ok`). Bekommt ein Song ein anderes Video, gilt er wieder als ungeprüft.
-  Stand 30.12.2026: Alle 1011 eingeschalteten Songs liefen auf dem iPhone des Besitzers.
+  Stand 30.12.2026: Die 1011 Songs der ersten drei Richtungen liefen auf dem iPhone des
+  Besitzers. Die 301 arabischen sind dort noch nicht geprüft.
 - **Gesperrte noch mal prüfen:** Dabei zählt jeder Fehler sofort. Beim normalen Durchgang
   gelten 8 Fehler am Stück als Störung bei YouTube und werden nicht gespeichert.
 - Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
@@ -267,6 +268,12 @@ Video auf dem iPhone nicht läuft.
 - Deutschrap hat 354 Songs von 2010 bis 2026: 350 stehen nur dort, 4 auch in der bunten
   Mischung. Hip-Hop und Rap auf Englisch hat 210 Songs, 161 nur dort und 49 auch in der
   bunten Mischung.
+- Arabisch hat 301 Songs von 1986 bis 2026, alle nur dort: die Hälfte aus der Levante, ein
+  Drittel aus Ägypten, der Rest aus dem Irak, vom Golf und aus Nordafrika. Höchstens 12 je
+  Star, keine religiösen Lieder und keine Kinderlieder, Titel in lateinischer Schrift.
+- Arabische Jahreszahlen sind im Netz oft falsch. Jedes Jahr ist deshalb belegt, durch
+  Wikipedia, Albumjahr, Plattenfirma oder das Datum des offiziellen Videos. Songs mit
+  unklarem Jahr fehlen, auch bekannte.
 - Bei jedem dieser Videos ist geprüft, dass Titel und Interpret stimmen und dass es vom Kanal
   des Künstlers, seines Labels, einer Premieren-Seite oder von YouTube Music stammt.
 - Reichen die Songs für die eingestellten Runden nicht, startet das Spiel nicht und sagt das.

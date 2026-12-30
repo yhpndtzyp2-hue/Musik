@@ -84,7 +84,7 @@ describe('Musikrichtungen zur Auswahl', () => {
   it('wählt nur der Host, und nur, was es gibt', async () => {
     await choose(['deutschrap', 'hiphop'])
     expect(await chosen()).toEqual(['deutschrap', 'hiphop'])
-    for (const wrong of [[], ['polka'], ['mix', 'polka'], ['mix', null], ['mix', 'mix', 'mix', 'mix']]) {
+    for (const wrong of [[], ['polka'], ['mix', 'polka'], ['mix', null], Array(9).fill('mix')]) {
       await expect(choose(wrong), JSON.stringify(wrong)).rejects.toThrow('invalid_settings')
     }
     await expect(lea.call('update_settings', room, 3, 45, 'wechsel', null, null, ['mix'])).rejects.toThrow('host_only')

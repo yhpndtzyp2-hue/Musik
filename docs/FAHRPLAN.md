@@ -39,7 +39,7 @@
 
 ## Phase 5: Spielmechanik
 
-- [x] Songliste mit Jahr der Erstveröffentlichung: 1011 spielbare Songs in der Datenbank
+- [x] Songliste mit Jahr der Erstveröffentlichung: 1312 spielbare Songs in der Datenbank
 - [x] Songauswahl: jeder Song kommt erst wieder, wenn alle dran waren
 - [x] Musik-Modi: DJ wechselt jede Runde oder festes Musik-Handy
 - [x] Zeitleiste mit Ziehen und Antippen
@@ -56,6 +56,7 @@
 - [x] Musikrichtungen: 305 neue Songs in der Datenbank, vom Besitzer für die Live-Seite
   freigegeben (29.12.2026)
 - [x] Deutschrap auf Wunsch des Besitzers erweitert: 354 Songs ab 2010 (30.12.2026)
+- [x] Arabisch auf Wunsch des Besitzers ergänzt: 301 Songs ab 1986 (30.12.2026)
 - [ ] Ganzes Spiel mit echten Handys gespielt
 - [ ] Spieltisch mit echtem Tablet gespielt
 - [ ] Gleichstand und Rundenzahl entschieden
@@ -70,6 +71,7 @@
 - [x] Gesperrte Videos ersetzt die App im Spiel von selbst
 - [x] Prüfseite für alle Videos auf dem Handy des Besitzers (mit simuliertem Handy getestet)
 - [x] Alle Videos auf dem iPhone des Besitzers geprüft (30.12.2026)
+- [ ] Die 301 arabischen Videos auf dem iPhone des Besitzers geprüft
 - [x] Gesperrte Videos ersetzt oder ausgeschaltet (30.12.2026)
 - [x] Prüfseite: „Gesperrte noch mal prüfen“ verliert bei vielen gesperrten nichts mehr
 - [x] Korrektur der Prüfseite vom Besitzer für die Live-Seite freigegeben (30.12.2026)
