@@ -71,7 +71,7 @@
 - [x] Gesperrte Videos ersetzt die App im Spiel von selbst
 - [x] Prüfseite für alle Videos auf dem Handy des Besitzers (mit simuliertem Handy getestet)
 - [x] Alle Videos auf dem iPhone des Besitzers geprüft (30.12.2026)
-- [ ] Die 301 arabischen Videos auf dem iPhone des Besitzers geprüft
+- [x] Die 301 arabischen Videos auf dem iPhone des Besitzers geprüft, 2 gesperrte ersetzt (30.12.2026)
 - [x] Gesperrte Videos ersetzt oder ausgeschaltet (30.12.2026)
 - [x] Prüfseite: „Gesperrte noch mal prüfen“ verliert bei vielen gesperrten nichts mehr
 - [x] Korrektur der Prüfseite vom Besitzer für die Live-Seite freigegeben (30.12.2026)
