@@ -13,7 +13,7 @@ noch.
   400 bis 500 Songs, und zwar nur Hits, die man wirklich kennt.
 - **Musikrichtungen:** Vor dem Spiel wählt der Host, welche Musik läuft: „Bunt gemischt“
   (die 500 Songs), „Deutschrap“ von 2010 bis 2026, „Hip-Hop und Rap auf Englisch“ ab 1980
-  oder „Arabisch“ ab 1986. Außer der bunten Mischung lassen sich alle zusammen wählen.
+  oder „Arabisch“ ab 1984. Außer der bunten Mischung lassen sich alle zusammen wählen.
 - **Zwei Musik-Modi:** Der Host wählt vor dem Spiel.
   - „DJ wechselt“: jede Runde ein anderer Spieler, die Musik kommt aus seinem Handy.
   - „Festes Musik-Handy“: ein Handy bleibt an der Box und spielt jeden Song. Wer es
@@ -233,8 +233,8 @@ Nicht gewählt (Recherche 27.12.2026):
 
 ## Songliste
 
-Stand 30.12.2026: 1312 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
-darunter 37 deutsche, 55 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 812 stehen nur in
+Stand 30.12.2026: 1332 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
+darunter 37 deutsche, 55 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 832 stehen nur in
 den anderen Richtungen. Die Liste steht nur in der Datenbank (`private.songs`,
 `private.song_sources`). 6 weitere Songs sind ausgeschaltet (`active = false`), weil ihr
 Video auf dem iPhone nicht läuft.
@@ -251,7 +251,8 @@ Video auf dem iPhone nicht läuft.
   und stumm an (`song_check`, `report_song`, `recheck_songs`). Gesperrte bekommen einen
   zweiten Versuch über www.youtube.com, um zu sehen, ob es an der datensparsamen Adresse
   liegt (`plain_ok`). Bekommt ein Song ein anderes Video, gilt er wieder als ungeprüft.
-  Stand 30.12.2026: Alle 1312 eingeschalteten Songs liefen auf dem iPhone des Besitzers.
+  Stand 30.12.2026: 1312 Songs liefen auf dem iPhone des Besitzers. Die 20 zuletzt
+  ergänzten von George Wassouf sind dort noch nicht geprüft.
 - **Gesperrte noch mal prüfen:** Dabei zählt jeder Fehler sofort. Beim normalen Durchgang
   gelten 8 Fehler am Stück als Störung bei YouTube und werden nicht gespeichert.
 - Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
@@ -275,9 +276,10 @@ Video auf dem iPhone nicht läuft.
 - Deutschrap hat 354 Songs von 2010 bis 2026: 350 stehen nur dort, 4 auch in der bunten
   Mischung. Hip-Hop und Rap auf Englisch hat 210 Songs, 161 nur dort und 49 auch in der
   bunten Mischung.
-- Arabisch hat 301 Songs von 1986 bis 2026, alle nur dort: die Hälfte aus der Levante, ein
-  Drittel aus Ägypten, der Rest aus dem Irak, vom Golf und aus Nordafrika. Höchstens 12 je
-  Star, keine religiösen Lieder und keine Kinderlieder, Titel in lateinischer Schrift.
+- Arabisch hat 321 Songs von 1984 bis 2026, alle nur dort: gut die Hälfte aus der Levante,
+  knapp ein Drittel aus Ägypten, der Rest aus dem Irak, vom Golf und aus Nordafrika.
+  Höchstens 12 je Star, nur von George Wassouf auf Wunsch des Besitzers 28. Keine religiösen
+  Lieder und keine Kinderlieder, Titel in lateinischer Schrift.
 - Arabische Jahreszahlen sind im Netz oft falsch. Jedes Jahr ist deshalb belegt, durch
   Wikipedia, Albumjahr, Plattenfirma oder das Datum des offiziellen Videos. Songs mit
   unklarem Jahr fehlen, auch bekannte.
