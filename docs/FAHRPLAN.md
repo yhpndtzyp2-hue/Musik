@@ -39,7 +39,7 @@
 
 ## Phase 5: Spielmechanik
 
-- [x] Songliste mit Jahr der Erstveröffentlichung: 805 Songs in der Datenbank
+- [x] Songliste mit Jahr der Erstveröffentlichung: 1017 Songs in der Datenbank
 - [x] Songauswahl: jeder Song kommt erst wieder, wenn alle dran waren
 - [x] Musik-Modi: DJ wechselt jede Runde oder festes Musik-Handy
 - [x] Zeitleiste mit Ziehen und Antippen
@@ -55,6 +55,7 @@
 - [x] Musikrichtungen: Bunt gemischt, Deutschrap, Hip-Hop und Rap auf Englisch (mit simulierten Geräten getestet)
 - [x] Musikrichtungen: 305 neue Songs in der Datenbank, vom Besitzer für die Live-Seite
   freigegeben (29.12.2026)
+- [x] Deutschrap auf Wunsch des Besitzers erweitert: 359 Songs ab 2010 (30.12.2026)
 - [ ] Ganzes Spiel mit echten Handys gespielt
 - [ ] Spieltisch mit echtem Tablet gespielt
 - [ ] Gleichstand und Rundenzahl entschieden
@@ -68,8 +69,9 @@
 - [ ] Am Musik-Handy starten die nächsten Songs auf dem iPhone von selbst
 - [x] Gesperrte Videos ersetzt die App im Spiel von selbst
 - [x] Prüfseite für alle Videos auf dem Handy des Besitzers (mit simuliertem Handy getestet)
-- [ ] Alle Videos auf dem iPhone des Besitzers geprüft
-- [ ] Gesperrte Videos ersetzt
+- [x] Erster Durchgang auf dem iPhone des Besitzers: 779 von 805 Videos laufen (30.12.2026)
+- [x] Für die 26 gesperrten Videos andere eingetragen (30.12.2026)
+- [ ] Zweiter Durchgang: die 26 Ersatzvideos und die 212 neuen Deutschrap-Songs geprüft
 
 ## Phase 7: Fertigstellung
 

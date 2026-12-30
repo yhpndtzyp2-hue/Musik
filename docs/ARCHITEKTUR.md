@@ -12,7 +12,7 @@ noch.
   einige bekannte deutsche Songs. Jahre 1900 bis heute, mehrere Songs pro Jahr erlaubt.
   400 bis 500 Songs, und zwar nur Hits, die man wirklich kennt.
 - **Musikrichtungen:** Vor dem Spiel wählt der Host, welche Musik läuft: „Bunt gemischt“
-  (die 500 Songs), „Deutschrap“ von 2014 bis 2026 oder „Hip-Hop und Rap auf Englisch“ ab
+  (die 500 Songs), „Deutschrap“ von 2010 bis 2026 oder „Hip-Hop und Rap auf Englisch“ ab
   1980. Die beiden Rap-Richtungen lassen sich zusammen wählen.
 - **Zwei Musik-Modi:** Der Host wählt vor dem Spiel.
   - „DJ wechselt“: jede Runde ein anderer Spieler, die Musik kommt aus seinem Handy.
@@ -233,10 +233,11 @@ Nicht gewählt (Recherche 27.12.2026):
 
 ## Songliste
 
-Stand 29.12.2026: 805 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
-darunter 37 deutsche, 54 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 305 stehen nur in
+Stand 30.12.2026: 1017 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
+darunter 37 deutsche, 54 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 517 stehen nur in
 den beiden Rap-Richtungen. Die Liste steht nur in der Datenbank (`private.songs`,
-`private.song_sources`).
+`private.song_sources`). Dazu kommen vorübergehend 18 Test-Einträge („Ausweichvideo“,
+Richtung `pruefung`). Kein Spiel zieht sie, nach der nächsten Prüfung kommen sie wieder weg.
 
 - Es zählt das Jahr der ersten Veröffentlichung dieser Fassung, nicht das von Remaster
   oder Best-of. Kam ein Song zuerst auf einem Album heraus, zählt das Jahr des Albums.
@@ -250,6 +251,8 @@ den beiden Rap-Richtungen. Die Liste steht nur in der Datenbank (`private.songs`
   und stumm an (`song_check`, `report_song`, `recheck_songs`). Gesperrte bekommen einen
   zweiten Versuch über www.youtube.com, um zu sehen, ob es an der datensparsamen Adresse
   liegt (`plain_ok`). Bekommt ein Song ein anderes Video, gilt er wieder als ungeprüft.
+  Erster Durchgang in der Nacht zum 30.12.2026: 779 von 805 laufen, 26 waren gesperrt und
+  haben ein anderes Video bekommen. Diese 26 und alle seitdem neuen Songs sind noch offen.
 - Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
   Kanal des Künstlers oder seiner Plattenfirma.
 - Beginnt ein Video mit einer langen Filmszene, steht die Startzeit im Link (`&t=40s`).
@@ -260,10 +263,13 @@ den beiden Rap-Richtungen. Die Liste steht nur in der Datenbank (`private.songs`
   Songs von selbst an. Für eine neue Richtung reichen eine Zeile dort und passende Songs.
 - Ein Song kann zu mehreren gehören (`songs.categories`). Zur bunten Mischung (`mix`) gehören
   nur die 500 Songs von oben, die neuen stehen allein in ihrer Richtung.
-- Deutschrap hat 146 Songs, davon 143 neue. Hip-Hop und Rap auf Englisch hat 210 Songs, davon
-  162 neue und 48 aus der bunten Mischung. Bei den neuen Videos ist geprüft,
-  dass es sie gibt, dass sie auf fremden Seiten laufen dürfen und dass sie vom Kanal des
-  Künstlers, seines Labels oder von YouTube Music stammen.
+- Deutschrap hat 359 Songs von 2010 bis 2026: 355 stehen nur dort, 4 auch in der bunten
+  Mischung. Gewünscht sind 350, der Rest ist Reserve für gesperrte Videos. Hip-Hop und Rap
+  auf Englisch hat 210 Songs, 162 nur dort und 48 auch in der bunten Mischung.
+- Bei jedem dieser Videos ist geprüft, dass Titel und Interpret stimmen und dass es vom Kanal
+  des Künstlers, seines Labels, einer Premieren-Seite oder von YouTube Music stammt. Ob es auf
+  fremden Seiten laufen darf, ist nur bei einem Teil der 212 Songs vom 30.12.2026 vorab
+  geprüft, bei den übrigen zeigt es die Prüfung auf dem iPhone.
 - Reichen die Songs für die eingestellten Runden nicht, startet das Spiel nicht und sagt das.
 - Am Tablet merkt sich die App die Auswahl, im Raum mit Handys gilt immer zuerst die bunte
   Mischung.
