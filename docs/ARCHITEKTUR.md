@@ -233,11 +233,11 @@ Nicht gewählt (Recherche 27.12.2026):
 
 ## Songliste
 
-Stand 30.12.2026: 1017 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
-darunter 37 deutsche, 54 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 517 stehen nur in
+Stand 30.12.2026: 1011 Songs. 500 davon gehören zur bunten Mischung: von 1908 bis 2026,
+darunter 37 deutsche, 55 Hip-Hop und 18 aus der Zeit vor 1960. Die übrigen 511 stehen nur in
 den beiden Rap-Richtungen. Die Liste steht nur in der Datenbank (`private.songs`,
-`private.song_sources`). Dazu kommen vorübergehend 18 Test-Einträge („Ausweichvideo“,
-Richtung `pruefung`). Kein Spiel zieht sie, nach der nächsten Prüfung kommen sie wieder weg.
+`private.song_sources`). 6 weitere Songs sind ausgeschaltet (`active = false`), weil ihr
+Video auf dem iPhone nicht läuft.
 
 - Es zählt das Jahr der ersten Veröffentlichung dieser Fassung, nicht das von Remaster
   oder Best-of. Kam ein Song zuerst auf einem Album heraus, zählt das Jahr des Albums.
@@ -251,8 +251,9 @@ Richtung `pruefung`). Kein Spiel zieht sie, nach der nächsten Prüfung kommen s
   und stumm an (`song_check`, `report_song`, `recheck_songs`). Gesperrte bekommen einen
   zweiten Versuch über www.youtube.com, um zu sehen, ob es an der datensparsamen Adresse
   liegt (`plain_ok`). Bekommt ein Song ein anderes Video, gilt er wieder als ungeprüft.
-  Erster Durchgang in der Nacht zum 30.12.2026: 779 von 805 laufen, 26 waren gesperrt und
-  haben ein anderes Video bekommen. Diese 26 und alle seitdem neuen Songs sind noch offen.
+  Stand 30.12.2026: Alle 1011 eingeschalteten Songs liefen auf dem iPhone des Besitzers.
+- **Gesperrte noch mal prüfen:** Dabei zählt jeder Fehler sofort. Beim normalen Durchgang
+  gelten 8 Fehler am Stück als Störung bei YouTube und werden nicht gespeichert.
 - Neue Songs brauchen Titel, Interpret, Jahr, Genre, Region und ein YouTube-Video vom
   Kanal des Künstlers oder seiner Plattenfirma.
 - Beginnt ein Video mit einer langen Filmszene, steht die Startzeit im Link (`&t=40s`).
@@ -263,13 +264,11 @@ Richtung `pruefung`). Kein Spiel zieht sie, nach der nächsten Prüfung kommen s
   Songs von selbst an. Für eine neue Richtung reichen eine Zeile dort und passende Songs.
 - Ein Song kann zu mehreren gehören (`songs.categories`). Zur bunten Mischung (`mix`) gehören
   nur die 500 Songs von oben, die neuen stehen allein in ihrer Richtung.
-- Deutschrap hat 359 Songs von 2010 bis 2026: 355 stehen nur dort, 4 auch in der bunten
-  Mischung. Gewünscht sind 350, der Rest ist Reserve für gesperrte Videos. Hip-Hop und Rap
-  auf Englisch hat 210 Songs, 162 nur dort und 48 auch in der bunten Mischung.
+- Deutschrap hat 354 Songs von 2010 bis 2026: 350 stehen nur dort, 4 auch in der bunten
+  Mischung. Hip-Hop und Rap auf Englisch hat 210 Songs, 161 nur dort und 49 auch in der
+  bunten Mischung.
 - Bei jedem dieser Videos ist geprüft, dass Titel und Interpret stimmen und dass es vom Kanal
-  des Künstlers, seines Labels, einer Premieren-Seite oder von YouTube Music stammt. Ob es auf
-  fremden Seiten laufen darf, ist nur bei einem Teil der 212 Songs vom 30.12.2026 vorab
-  geprüft, bei den übrigen zeigt es die Prüfung auf dem iPhone.
+  des Künstlers, seines Labels, einer Premieren-Seite oder von YouTube Music stammt.
 - Reichen die Songs für die eingestellten Runden nicht, startet das Spiel nicht und sagt das.
 - Am Tablet merkt sich die App die Auswahl, im Raum mit Handys gilt immer zuerst die bunte
   Mischung.

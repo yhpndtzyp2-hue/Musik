@@ -5,13 +5,14 @@ import { checkAll, NO_START, type Outcome } from '../src/songs/checkAll'
 const kennung = (index: number) => `video${String(index).padStart(6, '0')}`
 
 /** Spielt eine Prüfung durch. `outcomes` sagt für jedes Video, was bei welchem Versuch passiert. */
-async function run(outcomes: (Outcome | Outcome[])[], stopAfter = Infinity) {
+async function run(outcomes: (Outcome | Outcome[])[], stopAfter = Infinity, wereBlocked = false) {
   const items: CheckItem[] = outcomes.map((_, index) => ({ id: `song-${index}`, url: `https://www.youtube.com/watch?v=${kennung(index)}` }))
   const reports: [string, Outcome][] = []
   const tries = new Map<string, number>()
   let steps = 0
   const ending = await checkAll({
     items,
+    wereBlocked,
     check: async ({ id }) => {
       const nth = tries.get(id) ?? 0
       tries.set(id, nth + 1)
@@ -56,6 +57,20 @@ describe('Prüfung aller Videos', () => {
     expect(ending).toBe('startet-nicht')
     expect(steps).toBe(4)
     expect(reports).toEqual([['song-0', null]])
+  })
+
+  it('merkt sich beim zweiten Blick auf die gesperrten auch zehn Fehler am Stück', async () => {
+    const { ending, reports } = await run([...Array<Outcome>(9).fill(150), NO_START, null], Infinity, true)
+    expect(ending).toBe('fertig')
+    expect(reports).toHaveLength(11)
+    expect(reports.filter(([, outcome]) => outcome === 150)).toHaveLength(9)
+    expect(reports.at(-1)).toEqual(['song-10', null])
+  })
+
+  it('vergisst beim zweiten Blick nichts, wenn man mittendrin anhält', async () => {
+    const { ending, reports } = await run([150, 150, 150, 150], 2, true)
+    expect(ending).toBe('angehalten')
+    expect(reports).toHaveLength(2)
   })
 
   it('hört auf Wunsch auf und lässt Zweifelsfälle offen', async () => {

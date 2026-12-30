@@ -16,6 +16,8 @@ interface Job {
   items: readonly CheckItem[]
   check: (video: Video) => Promise<Outcome>
   report: (item: CheckItem, outcome: Outcome) => Promise<void>
+  /** Alle waren schon gesperrt. Dann sind viele Fehler am Stück normal und keine Störung. */
+  wereBlocked?: boolean
   /** Nach jedem Video, für die Anzeige. */
   onStep: (outcome: Outcome) => void
   isStopped: () => boolean
@@ -25,7 +27,7 @@ interface Job {
  * Prüft Videos der Reihe nach. Ein Fehler wird erst gemeldet, wenn danach wieder ein Video
  * läuft. Sonst würde eine Störung bei YouTube reihenweise gute Songs aussortieren.
  */
-export async function checkAll({ items, check, report, onStep, isStopped }: Job): Promise<Ending> {
+export async function checkAll({ items, check, report, wereBlocked = false, onStep, isStopped }: Job): Promise<Ending> {
   let doubtful: { item: CheckItem; outcome: number }[] = []
   const settle = async () => {
     for (const { item, outcome } of doubtful) await report(item, outcome)
@@ -41,9 +43,9 @@ export async function checkAll({ items, check, report, onStep, isStopped }: Job)
     if (isStopped()) return 'angehalten'
     onStep(outcome)
 
-    if (outcome === null) {
+    if (outcome === null || wereBlocked) {
       await settle()
-      await report(item, null)
+      await report(item, outcome)
       continue
     }
     doubtful.push({ item, outcome })

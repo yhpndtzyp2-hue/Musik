@@ -51,7 +51,7 @@ export function useSongCheck(frame: RefObject<HTMLDivElement | null>) {
     }
   }, [stop])
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (wereBlocked = false) => {
     const now = await load()
     if (!now || !frame.current) return
     stopped.current = false
@@ -82,6 +82,7 @@ export function useSongCheck(frame: RefObject<HTMLDivElement | null>) {
             items: now.open,
             check,
             report: (item, outcome) => songApi.report(item, outcome),
+            wereBlocked,
             isStopped,
             onStep: (outcome) => {
               done += 1
@@ -121,7 +122,7 @@ export function useSongCheck(frame: RefObject<HTMLDivElement | null>) {
     async (onlyBlocked: boolean) => {
       try {
         await songApi.recheck(onlyBlocked)
-        await start()
+        await start(onlyBlocked)
       } catch (reason) {
         setError(toGameError(reason).message)
       }
